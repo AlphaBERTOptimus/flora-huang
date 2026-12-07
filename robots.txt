@@ -20,5 +20,4 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
-# After the site has a public URL, uncomment the next line and replace the host.
-# Sitemap: https://YOUR_SITE.onrender.com/sitemap.xml
+Sitemap: https://flora-huang.onrender.com/sitemap.xml

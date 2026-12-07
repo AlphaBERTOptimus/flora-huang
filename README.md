@@ -85,7 +85,7 @@ Replace the host in these two places, or crawlers will not see a real sitemap:
 - `sitemap.xml` — the `<loc>` URL
 - `robots.txt` — uncomment the `Sitemap:` line and use the same origin
 
-Optional, in `index.html`: add `<link rel="canonical" href="https://YOUR_SITE.onrender.com/">` and `<meta property="og:url" content="https://YOUR_SITE.onrender.com/">`.
+Canonical, Open Graph, sitemap, robots, and JSON-LD already use `https://flora-huang.onrender.com/`.
 
 The page already includes semantic headings, a Person / Article / Dataset / FAQPage JSON-LD graph, Open Graph tags, `llms.txt`, `robots.txt`, and `sitemap.xml`.
 

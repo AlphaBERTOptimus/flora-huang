@@ -236,6 +236,26 @@ h1 {
   background: var(--ink);
   color: var(--bg);
 }
+.nav-links a.nav-hengce {
+  color: var(--teal);
+  font-weight: 700;
+}
+a.cta {
+  background: var(--teal);
+  color: var(--on-teal);
+  border-color: var(--teal);
+  font-weight: 700;
+  box-shadow: 0 0 24px rgba(126, 240, 228, 0.35);
+}
+.contact a.cta:hover,
+.contact a.cta:focus-visible,
+a.cta:hover,
+a.cta:focus-visible {
+  background: var(--teal);
+  color: var(--on-teal);
+  filter: brightness(1.12);
+}
+#projects .cta { margin-top: 0.4rem; }
 
 .facts {
   margin: 1.4rem 0 0;
