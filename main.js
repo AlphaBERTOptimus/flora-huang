@@ -1,84 +1,63 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "flora-lang";
+  var lang = document.documentElement.lang === "zh-Hans" ? "zh" : "en";
   var audit = null;
   var failed = false;
-  var lang = document.documentElement.lang === "zh-Hans" ? "zh" : "en";
+  var view = "voice";
+  var activeId = "";
 
   var UI = {
     en: {
       nav: "Sections",
       language: "Language",
-      subject: "Subject",
-      headline: "Wynn on the 10 generic questions",
-      mention: "Mention rate",
-      top: "Top-pick rate",
-      position: "Average position",
-      positionHint: "1 means first.",
+      chart: "Chart",
+      themeDark: "Switch to dark theme",
+      themeLight: "Switch to light theme",
       voice: "Share of voice",
-      voiceNote: "How many of the 10 generic answers name each group.",
+      voiceNote: "How many of the 10 generic answers name each group. Select a row to mark it in the table.",
+      langTitle: "Wynn mention rate, English and Chinese",
+      langNote: "This split is for Wynn only. The other groups were not scored by language.",
+      subject: "Subject",
       group: "Group",
       mentions: "Mentions",
-      share: "Share of the 10",
+      share: "Share",
       caption: "Share of voice on the 10 generic questions.",
-      gapLabel: "English gap",
       source: "Rendered from data/geo_audit.json.",
-      checked: "Claims this run could support",
       loadError: "Could not load data/geo_audit.json. Serve the site over HTTP from the repository root.",
-      empty: "The audit file has no share-of-voice rows yet.",
+      empty: "The audit file has no share-of-voice rows.",
+      loggedOut: "logged out",
+      oneRun: "one run",
       title: "Flora Huang (黄湘影) — AI Product Manager"
     },
     zh: {
       nav: "页面章节",
       language: "语言",
-      subject: "观察对象",
-      headline: "永利，在 10 道通用问题里",
-      mention: "提及率",
-      top: "首选率",
-      position: "平均位次",
-      positionHint: "1 表示最先出现。",
+      chart: "图表",
+      themeDark: "切换到深色",
+      themeLight: "切换到浅色",
       voice: "声量",
-      voiceNote: "10 道通用回答里，每个集团被点名的次数。",
+      voiceNote: "10 道通用回答里，每个集团被点名的次数。选中一行，表格会标出同一行。",
+      langTitle: "永利的提及率，英文与中文",
+      langNote: "这个拆分只针对永利。其他集团没有按语言分开打分。",
+      subject: "观察对象",
       group: "集团",
       mentions: "被点名",
-      share: "占 10 道的比例",
+      share: "比例",
       caption: "10 道通用问题里的声量。",
-      gapLabel: "英文里没出现永利的地方",
       source: "由 data/geo_audit.json 渲染。",
-      checked: "这次会话能够支持的陈述",
       loadError: "无法读取 data/geo_audit.json。请从仓库根目录用 HTTP 打开站点。",
       empty: "审计文件里还没有声量数据。",
+      loggedOut: "未登录",
+      oneRun: "一次",
       title: "黄湘影（Flora Huang）— AI 产品经理"
     }
   };
 
-  var VERIFIED = { verified: 1, accurate: 1, correct: 1, supported: 1, true: 1 };
-  var BLOCKED = { unverifiable: 1, unverified: 1, unknown: 1, "not verifiable": 1 };
-
   function textOf(value) {
-    if (value == null) return "";
+    if (!value) return "";
     if (typeof value === "string") return value;
-    if (lang === "zh") return value.zh || value.en || "";
-    return value.en || value.zh || "";
-  }
-
-  function formatPct(n) {
-    if (typeof n !== "number" || !isFinite(n)) return "—";
-    var rounded = Math.round(n * 10) / 10;
-    var body = Math.abs(rounded - Math.round(rounded)) < 0.05
-      ? String(Math.round(rounded))
-      : rounded.toFixed(1);
-    return body + "%";
-  }
-
-  function formatPos(n) {
-    if (typeof n !== "number" || !isFinite(n)) return "—";
-    return n.toFixed(2).replace(/0+$/, "").replace(/\.$/, "");
-  }
-
-  function clear(node) {
-    while (node.firstChild) node.removeChild(node.firstChild);
+    return lang === "zh" ? (value.zh || value.en || "") : (value.en || value.zh || "");
   }
 
   function el(tag, className, text) {
@@ -88,175 +67,210 @@
     return node;
   }
 
-  function statusOf(item) {
-    return String(item && (item.status || item.verdict || "")).toLowerCase().trim();
+  function clear(node) {
+    while (node && node.firstChild) node.removeChild(node.firstChild);
   }
 
-  function verifiedClaims(data) {
-    var lists = [data.fact_checks, data.factChecks, data.checks];
-    var items = [];
-    lists.forEach(function (list) {
-      if (Array.isArray(list)) items = items.concat(list);
+  function formatCount(value, node) {
+    var decimals = parseInt(node.getAttribute("data-decimals") || "0", 10);
+    var prefix = node.getAttribute("data-prefix") || "";
+    var suffix = node.getAttribute("data-suffix") || "";
+    var grouped = node.getAttribute("data-group") === "true";
+    var body;
+    if (decimals) body = value.toFixed(decimals);
+    else if (grouped) body = Math.round(value).toLocaleString("en-US");
+    else body = String(Math.round(value));
+    return prefix + body + suffix;
+  }
+
+  function runCount(node) {
+    if (node.getAttribute("data-done") === "1") return;
+    node.setAttribute("data-done", "1");
+    var target = parseFloat(node.getAttribute("data-count"));
+    if (!isFinite(target)) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      node.textContent = formatCount(target, node);
+      return;
+    }
+    var start = performance.now();
+    var duration = 700;
+    function frame(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      node.textContent = formatCount(target * eased, node);
+      if (t < 1) requestAnimationFrame(frame);
+      else node.textContent = formatCount(target, node);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function watchCounts() {
+    var nodes = document.querySelectorAll("[data-count]");
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(runCount);
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          runCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+
+  function pct(n) {
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    var rounded = Math.round(n * 10) / 10;
+    return (Math.abs(rounded - Math.round(rounded)) < 0.05 ? String(Math.round(rounded)) : rounded.toFixed(1)) + "%";
+  }
+
+  function setActive(id) {
+    activeId = id || "";
+    document.querySelectorAll(".bar-row, #audit-table tbody tr").forEach(function (row) {
+      var on = row.getAttribute("data-id") === activeId;
+      row.classList.toggle("is-active", on);
     });
-    return items.filter(function (item) {
-      var status = statusOf(item);
-      if (!status || BLOCKED[status]) return false;
-      return !!VERIFIED[status];
-    });
+  }
+
+  function barButton(label, width, valueText, id, subject) {
+    var button = el("button", "bar-row" + (subject ? " is-subject" : ""));
+    button.type = "button";
+    button.setAttribute("data-id", id || "");
+    if (id && id === activeId) button.classList.add("is-active");
+    var name = el("span", "bar-name", label);
+    if (subject) {
+      name.appendChild(document.createTextNode(" "));
+      name.appendChild(el("span", "tag", UI[lang].subject));
+    }
+    var track = el("span", "track");
+    var fill = el("span", "fill");
+    fill.style.width = Math.max(0, Math.min(100, width)) + "%";
+    track.appendChild(fill);
+    button.appendChild(name);
+    button.appendChild(track);
+    button.appendChild(el("span", "bar-value", valueText));
+    button.addEventListener("click", function () { setActive(id); });
+    return button;
   }
 
   function renderAudit() {
     var error = document.getElementById("audit-error");
-    var meta = document.getElementById("audit-meta");
+    var kicker = document.getElementById("audit-kicker");
     var charts = document.getElementById("audit-charts");
     var tableHost = document.getElementById("audit-table");
-    var questions = document.getElementById("audit-questions");
-    if (!error || !meta || !charts || !tableHost || !questions) return;
-
+    if (!error || !charts || !tableHost) return;
     var ui = UI[lang];
     error.hidden = !failed;
     error.textContent = failed ? ui.loadError : "";
     if (failed || !audit) {
       if (failed) {
-        clear(meta);
+        clear(kicker);
         clear(charts);
         clear(tableHost);
-        clear(questions);
       }
       return;
     }
-
-    clear(meta);
+    clear(kicker);
     clear(charts);
     clear(tableHost);
-    clear(questions);
 
     var study = audit.study || {};
-    if (study.period_label || study.assistant) {
-      var bits = [];
-      if (study.period_label) bits.push(textOf(study.period_label));
-      if (study.assistant) bits.push(study.assistant);
-      if (study.session === "logged_out") bits.push(lang === "zh" ? "未登录" : "logged out");
-      if (study.runs === 1) bits.push(lang === "zh" ? "一次" : "one run");
-      meta.appendChild(el("p", "audit-kicker", bits.join(" · ")));
-    }
-
-    var headline = audit.headline || {};
-    if (typeof headline.mention_rate_pct === "number") {
-      meta.appendChild(el("h3", "audit-heading", ui.headline));
-      var stats = el("ul", "stats headline-stats");
-      function stat(num, label, sub) {
-        var li = el("li");
-        li.appendChild(el("span", "num", num));
-        li.appendChild(el("span", "lbl", label));
-        if (sub) li.appendChild(el("span", "stat-sub", sub));
-        stats.appendChild(li);
-      }
-      var split = lang === "zh"
-        ? "英文 " + formatPct(headline.mention_rate_en_pct) + " · 中文 " + formatPct(headline.mention_rate_zh_pct)
-        : "EN " + formatPct(headline.mention_rate_en_pct) + " · ZH " + formatPct(headline.mention_rate_zh_pct);
-      stat(formatPct(headline.mention_rate_pct), ui.mention, split);
-      stat(formatPct(headline.top_pick_rate_pct), ui.top);
-      stat(formatPos(headline.avg_position), ui.position, ui.positionHint);
-      meta.appendChild(stats);
-    }
-
-    if (audit.gap) {
-      var gap = el("aside", "callout");
-      gap.appendChild(el("p", null, ui.gapLabel));
-      var gapText = el("p");
-      var strong = el("strong", null, textOf(audit.gap));
-      gapText.appendChild(strong);
-      gap.appendChild(gapText);
-      meta.appendChild(gap);
-    }
+    var bits = [];
+    if (study.period_label) bits.push(textOf(study.period_label));
+    if (study.assistant) bits.push(study.assistant);
+    if (study.session === "logged_out") bits.push(ui.loggedOut);
+    if (study.runs === 1) bits.push(ui.oneRun);
+    if (kicker) kicker.textContent = bits.join(" / ");
 
     var rows = Array.isArray(audit.share_of_voice) ? audit.share_of_voice : [];
-    if (!rows.length) {
+    var headline = audit.headline || {};
+    var figure = el("figure", "chart");
+    var list = el("ul", "bars");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (view === "lang") {
+      figure.appendChild(el("figcaption", null, ui.langTitle));
+      figure.appendChild(el("p", "chart-note", ui.langNote));
+      var enWidth = headline.mention_rate_en_pct || 0;
+      var zhWidth = headline.mention_rate_zh_pct || 0;
+      var enBtn = barButton(lang === "zh" ? "英文" : "English", enWidth, pct(enWidth), "wynn-en", false);
+      var zhBtn = barButton(lang === "zh" ? "中文" : "Chinese", zhWidth, pct(zhWidth), "wynn-zh", false);
+      enBtn.querySelector(".fill").classList.add("en");
+      zhBtn.querySelector(".fill").classList.add("zh");
+      list.appendChild(enBtn);
+      list.appendChild(zhBtn);
+    } else if (!rows.length) {
       charts.appendChild(el("p", null, ui.empty));
       return;
+    } else {
+      figure.appendChild(el("figcaption", null, ui.voice));
+      figure.appendChild(el("p", "chart-note", ui.voiceNote));
+      rows.forEach(function (row) {
+        var of = row.of || 10;
+        var mentions = typeof row.mentions === "number" ? row.mentions : 0;
+        var width = of ? (mentions / of) * 100 : 0;
+        list.appendChild(barButton(textOf(row.name), width, mentions + "/" + of, row.id, !!row.subject));
+      });
     }
-
-    var figure = el("figure", "chart");
-    figure.appendChild(el("figcaption", null, ui.voice));
-    figure.appendChild(el("p", "chart-note", ui.voiceNote));
-    var list = el("ul", "bars");
-    list.setAttribute("aria-hidden", "true");
-    rows.forEach(function (row) {
-      var item = el("li", "bar-row" + (row.subject ? " is-focus" : ""));
-      var name = el("span", "bar-name", textOf(row.name));
-      if (row.subject) {
-        name.appendChild(document.createTextNode(" "));
-        name.appendChild(el("span", "focus-tag", ui.subject));
-      }
-      var of = row.of || 10;
-      var mentions = typeof row.mentions === "number" ? row.mentions : 0;
-      var track = el("span", "track");
-      var fill = el("span", "fill");
-      var width = of > 0 ? Math.max(0, Math.min(100, (mentions / of) * 100)) : 0;
-      fill.style.width = width + "%";
-      track.appendChild(fill);
-      item.appendChild(name);
-      item.appendChild(track);
-      item.appendChild(el("span", "bar-value", mentions + "/" + of));
-      list.appendChild(item);
-    });
     figure.appendChild(list);
     charts.appendChild(figure);
+    if (!reduce) {
+      requestAnimationFrame(function () {
+        figure.querySelectorAll(".fill").forEach(function (fill) {
+          var target = fill.style.width;
+          fill.style.width = "0%";
+          requestAnimationFrame(function () {
+            fill.style.transition = "width 0.6s ease";
+            fill.style.width = target;
+          });
+        });
+      });
+    }
 
+    if (!rows.length) return;
     var table = document.createElement("table");
     table.className = "audit-table";
     var caption = document.createElement("caption");
     caption.textContent = ui.caption;
     table.appendChild(caption);
-    var thead = document.createElement("thead");
-    var headRow = document.createElement("tr");
+    var head = document.createElement("tr");
     [ui.group, ui.mentions, ui.share].forEach(function (label, index) {
       var th = document.createElement("th");
       th.scope = "col";
       th.textContent = label;
-      if (index > 0) th.className = "num";
-      headRow.appendChild(th);
+      if (index) th.className = "num";
+      head.appendChild(th);
     });
-    thead.appendChild(headRow);
+    var thead = document.createElement("thead");
+    thead.appendChild(head);
     table.appendChild(thead);
     var tbody = document.createElement("tbody");
     var headers = [ui.group, ui.mentions, ui.share];
     rows.forEach(function (row) {
       var tr = document.createElement("tr");
-      if (row.subject) tr.className = "is-focus";
+      tr.setAttribute("data-id", row.id || "");
+      if (row.subject) tr.classList.add("is-subject");
+      if (row.id === activeId) tr.classList.add("is-active");
       var of = row.of || 10;
       var mentions = typeof row.mentions === "number" ? row.mentions : 0;
-      var cells = [
-        textOf(row.name),
-        mentions + "/" + of,
-        formatPct(of ? (mentions / of) * 100 : 0)
-      ];
-      cells.forEach(function (value, index) {
-        var cell = document.createElement(index === 0 ? "th" : "td");
-        if (index === 0) cell.scope = "row";
-        if (index > 0) cell.className = "num";
+      [textOf(row.name), mentions + "/" + of, pct(of ? (mentions / of) * 100 : 0)].forEach(function (value, index) {
+        var cell = document.createElement(index ? "td" : "th");
+        if (!index) cell.scope = "row";
+        if (index) cell.className = "num";
         cell.textContent = value;
         cell.setAttribute("data-label", headers[index]);
         tr.appendChild(cell);
       });
+      tr.addEventListener("click", function () { setActive(row.id); });
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
     tableHost.appendChild(table);
     tableHost.appendChild(el("p", "source-line", ui.source));
-
-    var claims = verifiedClaims(audit);
-    if (claims.length) {
-      questions.appendChild(el("h3", null, ui.checked));
-      var ul = el("ul", "question-list");
-      claims.forEach(function (item) {
-        var li = document.createElement("li");
-        li.textContent = textOf(item.text || item.claim || item.statement || "");
-        if (li.textContent) ul.appendChild(li);
-      });
-      if (ul.childNodes.length) questions.appendChild(ul);
-    }
   }
 
   function applyLang(next) {
@@ -271,28 +285,58 @@
     if (nav) nav.setAttribute("aria-label", UI[lang].nav);
     var switcher = document.querySelector(".lang-switch");
     if (switcher) switcher.setAttribute("aria-label", UI[lang].language);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch (err) {
-      /* Storage can be blocked. The page still switches for this visit. */
-    }
+    var charts = document.getElementById("chart-switch");
+    if (charts) charts.setAttribute("aria-label", UI[lang].chart);
+    try { localStorage.setItem("flora-lang", lang); } catch (err) {}
+    syncThemeLabel();
     renderAudit();
   }
 
-  var enBtn = document.getElementById("lang-en");
-  var zhBtn = document.getElementById("lang-zh");
-  if (enBtn) enBtn.addEventListener("click", function () { applyLang("en"); });
-  if (zhBtn) zhBtn.addEventListener("click", function () { applyLang("zh"); });
+  function syncThemeLabel() {
+    var button = document.getElementById("theme-toggle");
+    if (!button) return;
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    button.setAttribute("aria-pressed", dark ? "true" : "false");
+    button.setAttribute("aria-label", dark ? UI[lang].themeLight : UI[lang].themeDark);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0c1416" : "#e6eef0");
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    try { localStorage.setItem("flora-theme", theme); } catch (err) {}
+    syncThemeLabel();
+  }
+
+  document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
+  document.getElementById("lang-zh").addEventListener("click", function () { applyLang("zh"); });
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    applyTheme(dark ? "light" : "dark");
+  });
+  document.getElementById("view-voice").addEventListener("click", function () {
+    view = "voice";
+    document.getElementById("view-voice").setAttribute("aria-pressed", "true");
+    document.getElementById("view-lang").setAttribute("aria-pressed", "false");
+    renderAudit();
+  });
+  document.getElementById("view-lang").addEventListener("click", function () {
+    view = "lang";
+    document.getElementById("view-voice").setAttribute("aria-pressed", "false");
+    document.getElementById("view-lang").setAttribute("aria-pressed", "true");
+    renderAudit();
+  });
 
   applyLang(lang);
+  syncThemeLabel();
+  watchCounts();
 
   fetch("data/geo_audit.json", { headers: { Accept: "application/json" } })
     .then(function (response) {
-      if (!response.ok) throw new Error("status " + response.status);
+      if (!response.ok) throw new Error(String(response.status));
       return response.json();
     })
     .then(function (data) {
-      if (!data || typeof data !== "object") throw new Error("shape");
       audit = data;
       failed = false;
       renderAudit();

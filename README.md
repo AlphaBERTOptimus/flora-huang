@@ -16,7 +16,19 @@ Open http://127.0.0.1:47321/
 
 Serve the folder over HTTP. Opening `index.html` as a `file://` URL will not load `data/geo_audit.json`, and the case-study charts will show an error instead of the table.
 
-The language toggle stores `en` or `zh` in `localStorage` under `flora-lang`.
+The language toggle stores `en` or `zh` in `localStorage` under `flora-lang`. The theme toggle stores `light` or `dark` under `flora-theme`. If neither was chosen, the page follows the system color scheme.
+
+## Sources
+
+Ideas only. No template or skill source was copied into the page.
+
+- [anthropics/skills](https://github.com/anthropics/skills) `skills/frontend-design` (Apache-2.0): a distinct palette and type choice, one load motion, reduced motion, and sentence-case labels. About 205,000 stars on the repo as of December 2026.
+- [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills): a catalog of agent skills, including frontend and SEO entries. About 81,000 stars.
+- [Cited-io/ai-seo-geo-checklist](https://github.com/Cited-io/ai-seo-geo-checklist) (MIT): answer-first copy, entity `sameAs`, JSON-LD that matches the visible text, crawler access, and an honest note that `llms.txt` is optional.
+- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT): GEO alongside technical SEO, and the same caution on `llms.txt`. About 35,000 stars.
+- [RyanFitzgerald/devportfolio](https://github.com/ryanfitzgerald/devportfolio) (MIT): a single-page portfolio that leads with the person, then work, skills, and education. About 5,000 stars. Layout idea only.
+- [once-ui-system/magic-portfolio](https://github.com/once-ui-system/magic-portfolio) (CC BY-NC 4.0): case-study-led portfolios. No code was taken from it.
+- Instrument Sans and Instrument Serif, SIL Open Font License 1.1. The license is in `fonts/OFL.txt`.
 
 ## Update the Macau GEO audit
 

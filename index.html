@@ -1,30 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flora Huang (黄湘影) — AI Product Manager</title>
-  <meta name="description" content="Flora Huang (黄湘影), AI product manager in Guangzhou, makes AI assistants understand users and brands understood by AI. Intent design, LLM evaluation, agents, and GEO.">
+  <meta name="description" content="Flora Huang (黄湘影), AI product manager in Guangzhou. She makes AI assistants understand users and brands understood by AI. Bank technology, agents, LLM evaluation, and GEO.">
   <meta name="author" content="Flora Huang">
   <meta name="robots" content="index, follow">
   <meta name="format-detection" content="telephone=no">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f3efe4">
+  <meta name="theme-color" content="#e6eef0">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Flora Huang">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:title" content="Flora Huang (黄湘影) — AI Product Manager">
   <meta property="og:description" content="I make AI assistants understand users — and make brands understood by AI.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flora Huang, AI product manager in Guangzhou.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Flora Huang (黄湘影) — AI Product Manager">
   <meta name="twitter:description" content="I make AI assistants understand users — and make brands understood by AI.">
+  <meta name="twitter:image" content="og.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-readable summary">
+  <link rel="preload" href="fonts/instrument-sans-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script>
     (function () {
       try {
+        var theme = localStorage.getItem("flora-theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
         if (localStorage.getItem("flora-lang") === "zh") {
           document.documentElement.lang = "zh-Hans";
         }
@@ -36,12 +47,21 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "ProfilePage",
+        "@id": "#profile",
+        "dateCreated": "2026-12-07",
+        "dateModified": "2026-12-07",
+        "inLanguage": ["en", "zh-Hans"],
+        "mainEntity": { "@id": "#flora" },
+        "name": "Flora Huang (黄湘影)"
+      },
+      {
         "@type": "Person",
         "@id": "#flora",
         "name": "Flora Huang",
-        "alternateName": "黄湘影",
+        "alternateName": ["黄湘影", "Flora Huang"],
         "jobTitle": "AI Product Manager",
-        "description": "AI product manager in Guangzhou. Programmer turned product manager, with 16 years in bank technology at a major Chinese state-owned bank. Focused on AI product, GEO, AI agents and workflow, and LLM evaluation.",
+        "description": "AI product manager in Guangzhou. Programmer turned product manager, with 16 years in bank technology at a major Chinese state-owned bank. She works on AI assistants, agent workflows, LLM evaluation, and generative engine optimization.",
         "email": "mailto:xiangyinghuang393@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -50,21 +70,14 @@
         },
         "knowsLanguage": ["yue", "cmn", "en", "ja"],
         "knowsAbout": [
+          "AI product management",
           "Generative engine optimization",
           "LLM evaluation",
-          "AI product management",
-          "Intent design",
           "AI agents"
         ],
         "alumniOf": [
-          {
-            "@type": "CollegeOrUniversity",
-            "name": "The Chinese University of Hong Kong, Shenzhen"
-          },
-          {
-            "@type": "CollegeOrUniversity",
-            "name": "Beijing Institute of Technology, Zhuhai"
-          }
+          { "@type": "CollegeOrUniversity", "name": "The Chinese University of Hong Kong, Shenzhen" },
+          { "@type": "CollegeOrUniversity", "name": "Beijing Institute of Technology, Zhuhai" }
         ],
         "hasCredential": {
           "@type": "EducationalOccupationalCredential",
@@ -86,31 +99,20 @@
         "datePublished": "2026-12-07",
         "dateModified": "2026-12-07",
         "inLanguage": ["en", "zh-Hans"],
-        "about": [
-          { "@type": "Thing", "name": "Generative Engine Optimization" },
-          { "@type": "Place", "name": "Macau" }
-        ],
-        "description": "Independent outside-in observation on 7 December 2026. One logged-out ChatGPT run. Twelve traveller questions; the scores use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. A personal demo sample, not a benchmark, and not affiliated with or endorsed by Wynn or any company named. On the ten generic questions, Wynn's mention rate was 50% (English 40%, Chinese 60%), top-pick rate 10%, average position 2.25. Share of voice: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10. The English family, spa, and shopping questions did not mention Wynn."
+        "description": "Independent outside-in observation on 7 December 2026. One logged-out ChatGPT run. Twelve traveller questions; scores use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. A personal demo sample, not a benchmark, and not affiliated with or endorsed by Wynn or any company named. On the ten generic questions, Wynn's mention rate was 50% (English 40%, Chinese 60%), top-pick rate 10%, average position 2.25. Share of voice: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10. The English family, spa, and shopping questions did not mention Wynn."
       },
       {
         "@type": "Dataset",
         "@id": "#macau-geo-dataset",
         "name": "Macau luxury hotels — AI visibility baseline (December 2026)",
-        "alternateName": "澳门奢华酒店 — AI 可见度基线（2026年12月）",
         "creator": { "@id": "#flora" },
-        "description": "One logged-out ChatGPT run on 7 December 2026. Scores use 10 generic traveller questions out of 12 asked. Personal demo sample, not a benchmark. Perplexity, DeepSeek, and Doubao were not tested. Not affiliated with or endorsed by any company named. Fact-check items marked unverifiable are not reported as facts.",
+        "description": "One logged-out ChatGPT run on 7 December 2026. Scores use 10 generic traveller questions out of 12. Personal demo sample, not a benchmark. Not affiliated with or endorsed by any company named.",
         "temporalCoverage": "2026-12-07",
         "datePublished": "2026-12-07",
         "dateModified": "2026-12-07",
         "inLanguage": ["en", "zh-Hans"],
-        "creativeWorkStatus": "Published",
         "isAccessibleForFree": true,
-        "variableMeasured": [
-          "mention rate",
-          "top-pick rate",
-          "average position",
-          "share of voice"
-        ],
+        "variableMeasured": ["mention rate", "top-pick rate", "average position", "share of voice"],
         "distribution": {
           "@type": "DataDownload",
           "encodingFormat": "application/json",
@@ -119,7 +121,7 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "#faq",
+        "@id": "#faqpage",
         "inLanguage": ["en", "zh-Hans"],
         "mainEntity": [
           {
@@ -128,7 +130,6 @@
             "name": "What is GEO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "en",
               "text": "Generative Engine Optimization (GEO) is the work of making a brand, product, or fact easy for an AI answer engine to find, understand, and cite correctly. It includes a consistent entity name, short source text a model can quote, structured data, and a way to measure what the engine actually says."
             }
           },
@@ -138,7 +139,6 @@
             "name": "什么是 GEO？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "zh-Hans",
               "text": "生成式引擎优化（GEO）是让品牌、产品或一项事实更容易被 AI 回答引擎找到、理解并正确引用。它包括一致的实体名称、模型可以引用的短原文、结构化数据，以及度量引擎实际说了什么的方法。"
             }
           },
@@ -148,8 +148,7 @@
             "name": "How is GEO different from SEO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "en",
-              "text": "SEO earns a ranked link on a search results page. GEO earns an accurate mention or citation inside a generated answer, where the reader may never see a list of links. The work shifts to short sourced answers, consistent names, and an evaluation of the model's words. Citation inside a private assistant is this kind of work. It is not public-web SEO."
+              "text": "SEO earns a ranked link on a search results page. GEO earns an accurate mention or citation inside a generated answer, where the reader may never see a list of links. Citation inside a private assistant is this kind of work. It is not public-web SEO."
             }
           },
           {
@@ -158,8 +157,25 @@
             "name": "GEO 和 SEO 有什么不同？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "zh-Hans",
-              "text": "SEO 争取的是搜索结果页上的排名和链接。GEO 争取的是生成式回答里的准确提及或引用，读者可能根本看不到一列链接。工作转向短而有来源的答案、一致的名称，以及对模型原文的评测。私有助手内部的引用也属于这类工作，它不是公开网页上的 SEO。"
+              "text": "SEO 争取的是搜索结果页上的排名和链接。GEO 争取的是生成式回答里的准确提及或引用，读者可能根本看不到一列链接。私有助手内部的引用也属于这类工作，它不是公开网页上的 SEO。"
+            }
+          },
+          {
+            "@type": "Question",
+            "inLanguage": "en",
+            "name": "How does Flora Huang do GEO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "She names the entity once in each language, writes a short answer a model can quote, keeps the page and the data file on the same facts, measures what an assistant actually said, and states what the sample cannot support. The Macau reading is one logged-out ChatGPT run on 7 December 2026, not a benchmark."
+            }
+          },
+          {
+            "@type": "Question",
+            "inLanguage": "zh-Hans",
+            "name": "黄湘影怎么做 GEO？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "她把实体名称在中英文里各定一次，写成模型可以引用的短答案，让页面和数据文件说同一件事，度量助手实际说了什么，并写明样本不能支持什么。澳门这次观察是 2026年12月7日、未登录的一次 ChatGPT，不是基准测试。"
             }
           },
           {
@@ -168,7 +184,6 @@
             "name": "Was the 工小财 citation work public SEO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "en",
               "text": "No. Getting 工小财 recommended and cited happened inside the customer-facing large language model of a major Chinese state-owned bank. That model is an internal generative engine."
             }
           },
@@ -178,18 +193,16 @@
             "name": "工小财的引用工作是公开 SEO 吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "zh-Hans",
               "text": "不是。让工小财被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。"
             }
           },
           {
             "@type": "Question",
             "inLanguage": "en",
-            "name": "Is this Macau reading a benchmark?",
+            "name": "Is the Macau hotel reading a benchmark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "en",
-              "text": "No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample. The figures are what that session said, read from outside, and they are not affiliated with Wynn or any company named."
+              "text": "No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample, not affiliated with Wynn or any company named."
             }
           },
           {
@@ -198,8 +211,7 @@
             "name": "这篇澳门观察是基准测试吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "inLanguage": "zh-Hans",
-              "text": "不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本。数字是那一次会话说了什么，从外部记录，与永利或文中任何公司没有关联。"
+              "text": "不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本，与永利或文中任何公司没有关联。"
             }
           }
         ]
@@ -209,24 +221,24 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">
-    <span class="t-en">Skip to content</span>
-    <span class="t-zh" lang="zh-Hans">跳到正文</span>
-  </a>
-  <div class="top-bar" aria-hidden="true"></div>
+  <a class="skip" href="#main"><span class="t-en">Skip to content</span><span class="t-zh" lang="zh-Hans">跳到正文</span></a>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top">
-        <span lang="en">Flora Huang</span>
-        <span lang="zh-Hans">黄湘影</span>
-      </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" id="lang-en" aria-pressed="true">EN</button>
-        <button type="button" id="lang-zh" lang="zh-Hans" aria-pressed="false">中文</button>
+      <a class="brand" href="#top"><span lang="en">Flora Huang</span><span lang="zh-Hans">黄湘影</span></a>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-zh" lang="zh-Hans" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+          <span class="when-light"><span class="t-en">Dark</span><span class="t-zh" lang="zh-Hans">深色</span></span>
+          <span class="when-dark"><span class="t-en">Light</span><span class="t-zh" lang="zh-Hans">浅色</span></span>
+        </button>
       </div>
       <nav id="site-nav" aria-label="Sections">
         <ul class="nav-links">
           <li><a href="#flagship"><span class="t-en">Flagship</span><span class="t-zh" lang="zh-Hans">代表案例</span></a></li>
+          <li><a href="#method"><span class="t-en">Method</span><span class="t-zh" lang="zh-Hans">方法</span></a></li>
           <li><a href="#geo"><span class="t-en">GEO study</span><span class="t-zh" lang="zh-Hans">GEO 研究</span></a></li>
           <li><a href="#projects"><span class="t-en">Projects</span><span class="t-zh" lang="zh-Hans">项目</span></a></li>
           <li><a href="#skills"><span class="t-en">Skills</span><span class="t-zh" lang="zh-Hans">技能</span></a></li>
@@ -237,52 +249,26 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="person-name">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">
-            <span class="t-en">AI Product Manager · Guangzhou</span>
-            <span class="t-zh" lang="zh-Hans">AI 产品经理 · 广州</span>
-          </p>
-          <div class="hero-heading">
-            <h1 id="person-name">
-              <span class="name-en" lang="en">Flora Huang</span>
-              <span class="name-zh" lang="zh-Hans">黄湘影</span>
-            </h1>
-            <p class="seal" lang="zh-Hans" aria-hidden="true">湘影</p>
-          </div>
-          <p class="lede t-en">I make AI assistants understand users — and make brands understood by AI.</p>
-          <p class="lede t-zh" lang="zh-Hans">我让 AI 助手理解用户——也让品牌被 AI 理解。</p>
-          <p class="deck t-en">Programmer turned product manager. Sixteen years in bank technology at a major Chinese state-owned bank.</p>
-          <p class="deck t-zh" lang="zh-Hans">程序员转型的产品经理。在某国有大行从事银行科技工作十六年。</p>
-          <ul class="contact">
-            <li><a rel="me" href="mailto:xiangyinghuang393@gmail.com">xiangyinghuang393@gmail.com</a></li>
-            <li><a rel="me" href="https://www.linkedin.com/in/flora-huang-a3123a122/">LinkedIn</a></li>
-            <li><a rel="me" href="https://github.com/AlphaBERTOptimus">GitHub</a></li>
-          </ul>
-        </div>
+    <header class="hero" id="top">
+      <div class="wrap">
+        <p class="role"><span class="t-en">AI product manager in Guangzhou</span><span class="t-zh" lang="zh-Hans">广州的 AI 产品经理</span></p>
+        <h1 id="person-name">
+          <span lang="en">Flora Huang</span>
+          <span class="name-zh" lang="zh-Hans">黄湘影</span>
+        </h1>
+        <p class="lede t-en">I make AI assistants understand users — and make brands understood by AI.</p>
+        <p class="lede t-zh" lang="zh-Hans">我让 AI 助手理解用户——也让品牌被 AI 理解。</p>
+        <p class="deck t-en">Programmer turned product manager. Sixteen years in bank technology at a major Chinese state-owned bank. The work is AI product, agents and workflows, LLM evaluation, and GEO.</p>
+        <p class="deck t-zh" lang="zh-Hans">程序员转型的产品经理。在某国有大行从事银行科技工作十六年。做的是 AI 产品、智能体与工作流、大模型评测，以及 GEO。</p>
+        <ul class="contact">
+          <li><a rel="me" href="mailto:xiangyinghuang393@gmail.com">xiangyinghuang393@gmail.com</a></li>
+          <li><a rel="me" href="https://www.linkedin.com/in/flora-huang-a3123a122/">LinkedIn</a></li>
+          <li><a rel="me" href="https://github.com/AlphaBERTOptimus">GitHub</a></li>
+        </ul>
         <dl class="facts">
           <div>
-            <dt><span class="t-en">Looking for</span><span class="t-zh" lang="zh-Hans">目标岗位</span></dt>
-            <dd>
-              <ul class="roles">
-                <li><span class="t-en">AI product</span><span class="t-zh" lang="zh-Hans">AI 产品</span></li>
-                <li>GEO</li>
-                <li><span class="t-en">AI agents &amp; workflow</span><span class="t-zh" lang="zh-Hans">AI 智能体与工作流</span></li>
-                <li><span class="t-en">LLM evaluation</span><span class="t-zh" lang="zh-Hans">大模型评测</span></li>
-              </ul>
-            </dd>
-          </div>
-          <div>
             <dt><span class="t-en">Languages</span><span class="t-zh" lang="zh-Hans">语言</span></dt>
-            <dd>
-              <ul>
-                <li><span class="t-en">Cantonese, native</span><span class="t-zh" lang="zh-Hans">粤语，母语</span></li>
-                <li><span class="t-en">Mandarin, native</span><span class="t-zh" lang="zh-Hans">普通话，母语</span></li>
-                <li><span class="t-en">English, fluent</span><span class="t-zh" lang="zh-Hans">英语，流利</span></li>
-                <li><span class="t-en">Japanese, JLPT N2</span><span class="t-zh" lang="zh-Hans">日语，JLPT N2</span></li>
-              </ul>
-            </dd>
+            <dd><span class="t-en">Cantonese and Mandarin, native. English, fluent. Japanese, JLPT N2.</span><span class="t-zh" lang="zh-Hans">粤语和普通话，母语。英语流利。日语 JLPT N2。</span></dd>
           </div>
           <div>
             <dt><span class="t-en">Education</span><span class="t-zh" lang="zh-Hans">教育</span></dt>
@@ -294,123 +280,160 @@
               </ul>
             </dd>
           </div>
+          <div>
+            <dt><span class="t-en">Looking for</span><span class="t-zh" lang="zh-Hans">目标岗位</span></dt>
+            <dd><span class="t-en">AI product. GEO. AI agents and workflow. LLM evaluation.</span><span class="t-zh" lang="zh-Hans">AI 产品。GEO。AI 智能体与工作流。大模型评测。</span></dd>
+          </div>
         </dl>
+      </div>
+    </header>
+
+    <section class="section" id="metrics" aria-labelledby="metrics-title">
+      <div class="wrap">
+        <h2 id="metrics-title"><span class="t-en">The numbers already on the record</span><span class="t-zh" lang="zh-Hans">已经公开的数字</span></h2>
+        <p class="answer t-en">工小财, led from zero to one over two years at a major Chinese state-owned bank, reached about 50,000 users and more than 30 million calls, with 38 standard intents and 24 reusable skills. After an Intent + Skill rebuild, intent accuracy was 91.5%.</p>
+        <p class="answer t-zh" lang="zh-Hans">工小财是我在某国有大行用两年从 0 带到 1 的助手。大约 5 万用户，调用超过 3000 万次，38 个标准意图，24 个可复用技能。按「意图 + 技能」重建之后，意图准确率是 91.5%。</p>
+        <ul class="metrics">
+          <li>
+            <span class="num" data-count="50000" data-prefix="~" data-group="true">~50,000</span>
+            <span class="lbl t-en">users of 工小财</span>
+            <span class="lbl t-zh" lang="zh-Hans">工小财用户</span>
+          </li>
+          <li>
+            <span class="num" data-count="30" data-suffix="M+">30M+</span>
+            <span class="lbl t-en">calls</span>
+            <span class="lbl t-zh" lang="zh-Hans">次调用</span>
+          </li>
+          <li>
+            <span class="num" data-count="38">38</span>
+            <span class="lbl t-en">standard intents</span>
+            <span class="lbl t-zh" lang="zh-Hans">个标准意图</span>
+          </li>
+          <li>
+            <span class="num" data-count="24">24</span>
+            <span class="lbl t-en">reusable skills</span>
+            <span class="lbl t-zh" lang="zh-Hans">个可复用技能</span>
+          </li>
+          <li>
+            <span class="num" data-count="91.5" data-decimals="1" data-suffix="%">91.5%</span>
+            <span class="lbl t-en">intent accuracy after the rebuild</span>
+            <span class="lbl t-zh" lang="zh-Hans">重建后的意图准确率</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <article class="section" id="flagship" aria-labelledby="flagship-title">
       <div class="wrap">
-        <p class="index">01 — <span class="t-en">Flagship</span><span class="t-zh" lang="zh-Hans">代表案例</span></p>
         <h2 id="flagship-title">
           <span class="t-en">工小财, an AI wealth assistant for relationship managers</span>
           <span class="t-zh" lang="zh-Hans">工小财，面向客户经理的 AI 财富助手</span>
         </h2>
-        <div class="prose">
-          <p class="t-en">Over two years I led 工小财 from zero to one at a major Chinese state-owned bank: an AI wealth assistant for relationship managers. About 50,000 users. More than 30 million calls. 38 standard intents, 24 reusable skills, and an evaluation framework. After a rebuild on an Intent + Skill architecture, intent accuracy reached 91.5%.</p>
-          <p class="t-zh" lang="zh-Hans">两年里，我在某国有大行把面向客户经理的 AI 财富助手「工小财」从 0 带到 1。大约 5 万用户，调用超过 3000 万次。38 个标准意图，24 个可复用技能，并有一套评测框架。按「意图 + 技能」架构重建之后，意图准确率达到 91.5%。</p>
-        </div>
-        <ul class="stats">
-          <li>
-            <span class="num t-en">~50,000</span>
-            <span class="num t-zh" lang="zh-Hans">约 5 万</span>
-            <span class="lbl t-en">users</span>
-            <span class="lbl t-zh" lang="zh-Hans">用户</span>
-          </li>
-          <li>
-            <span class="num t-en">30M+</span>
-            <span class="num t-zh" lang="zh-Hans">3000万+</span>
-            <span class="lbl t-en">calls</span>
-            <span class="lbl t-zh" lang="zh-Hans">次调用</span>
-          </li>
-          <li>
-            <span class="num">38</span>
-            <span class="lbl t-en">standard intents</span>
-            <span class="lbl t-zh" lang="zh-Hans">个标准意图</span>
-          </li>
-          <li>
-            <span class="num">24</span>
-            <span class="lbl t-en">reusable skills</span>
-            <span class="lbl t-zh" lang="zh-Hans">个可复用技能</span>
-          </li>
-          <li class="wide">
-            <span class="num">91.5%</span>
-            <span class="lbl t-en">intent accuracy after the Intent + Skill rebuild</span>
-            <span class="lbl t-zh" lang="zh-Hans">按「意图 + 技能」重建后的意图准确率</span>
-          </li>
-        </ul>
+        <p class="answer t-en">Over two years I led 工小财 from zero to one: an AI wealth assistant for relationship managers at a major Chinese state-owned bank. An evaluation framework sat under the work. After a rebuild on an Intent + Skill architecture, intent accuracy reached 91.5%.</p>
+        <p class="answer t-zh" lang="zh-Hans">两年里，我在某国有大行把面向客户经理的 AI 财富助手「工小财」从 0 带到 1。这套工作下面有评测框架。按「意图 + 技能」架构重建之后，意图准确率达到 91.5%。</p>
         <aside class="callout">
           <p class="t-en"><strong>This was internal, not public-web SEO.</strong> I also led the work that got 工小财 correctly recommended and cited inside the bank's customer-facing large language model. It was GEO-like work on an internal generative engine.</p>
           <p class="t-zh" lang="zh-Hans"><strong>这是内部工作，不是公开网页上的 SEO。</strong> 我还负责让工小财在该行面向客户的大模型里被正确推荐、正确引用。这是在内部生成式引擎上做的、接近 GEO 的工作。</p>
         </aside>
-        <div class="prose">
-          <p class="t-en">The method is the same shape whether the reader is a person or a model.</p>
-          <p class="t-zh" lang="zh-Hans">不管读者是人还是模型，方法是同一条。</p>
-          <p class="chain t-en">Intents → knowledge structure → citable answers → evaluation → iterate</p>
-          <p class="chain t-zh" lang="zh-Hans">意图 → 知识结构 → 可引用的回答 → 评测 → 迭代</p>
-        </div>
-        <ol class="method">
+        <p class="t-en">The same shape works whether the reader is a person or a model: intents, then knowledge structure, then citable answers, then evaluation, then another pass.</p>
+        <p class="t-zh" lang="zh-Hans">不管读者是人还是模型，形状是一样的：意图，知识结构，可引用的回答，评测，然后再来一轮。</p>
+      </div>
+    </article>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 id="method-title"><span class="t-en">How I do GEO</span><span class="t-zh" lang="zh-Hans">我怎么做 GEO</span></h2>
+        <p class="answer t-en">GEO, for me, is making one fact easy to quote and then checking what an assistant actually said. It is not a promise that a model will mention a brand.</p>
+        <p class="answer t-zh" lang="zh-Hans">对我来说，GEO 是把一件事实写成容易被引用的话，再去核对助手实际说了什么。它不是保证模型会提到某个品牌。</p>
+        <ol class="steps">
           <li>
             <div>
-              <h3><span class="t-en">Intents</span><span class="t-zh" lang="zh-Hans">意图</span></h3>
-              <p class="t-en">Name what people are trying to do, in language the business shares. 工小财 uses 38 standard intents.</p>
-              <p class="t-zh" lang="zh-Hans">用业务共用的语言，写清人要办的事。工小财有 38 个标准意图。</p>
+              <h3><span class="t-en">Name the entity once</span><span class="t-zh" lang="zh-Hans">名称只定一次</span></h3>
+              <p class="t-en">One canonical name in English and one in Chinese, used the same way on the page, in the data, and in the summary.</p>
+              <p class="t-zh" lang="zh-Hans">英文一个规范名，中文一个规范名。页面、数据文件和摘要用同一种说法。</p>
             </div>
           </li>
           <li>
             <div>
-              <h3><span class="t-en">Knowledge structure</span><span class="t-zh" lang="zh-Hans">知识结构</span></h3>
-              <p class="t-en">Organize the facts so an answer has a source, and so the next skill can reuse them. 24 skills were built to be reused.</p>
-              <p class="t-zh" lang="zh-Hans">把事实组织到答得有来源，也让下一个技能能复用。24 个技能按可复用来做。</p>
+              <h3><span class="t-en">Write the sentence that can be quoted</span><span class="t-zh" lang="zh-Hans">写成可以引用的句子</span></h3>
+              <p class="t-en">A short answer that names the subject, the number, and the date, so a model does not have to guess the unit.</p>
+              <p class="t-zh" lang="zh-Hans">短答案里写上主体、数字和日期，模型就不必去猜单位。</p>
             </div>
           </li>
           <li>
             <div>
-              <h3><span class="t-en">Citable answers</span><span class="t-zh" lang="zh-Hans">可引用的回答</span></h3>
-              <p class="t-en">Write the short form a model can quote without bending the meaning. Inside the bank, this is the part that made the assistant fit to be recommended and cited by the customer-facing model.</p>
-              <p class="t-zh" lang="zh-Hans">写成模型可以引用、又不容易把意思说歪的短答案。在行内，这一步是为了让该助手能被面向客户的大模型正确推荐和引用。</p>
+              <h3><span class="t-en">Keep the facts identical</span><span class="t-zh" lang="zh-Hans">事实保持一致</span></h3>
+              <p class="t-en">The visible paragraph, the chart, the JSON-LD, and llms.txt should not disagree.</p>
+              <p class="t-zh" lang="zh-Hans">正文、图表、JSON-LD 和 llms.txt 不能各说各的。</p>
             </div>
           </li>
           <li>
             <div>
-              <h3><span class="t-en">Evaluation</span><span class="t-zh" lang="zh-Hans">评测</span></h3>
-              <p class="t-en">Hold a fixed set of questions and score intent accuracy, instead of judging by impression. The 91.5% after the rebuild was measured with an evaluation framework.</p>
-              <p class="t-zh" lang="zh-Hans">用固定题集给意图准确率打分，而不是凭感觉。重建之后的 91.5%，是用评测框架量出来的。</p>
+              <h3><span class="t-en">Measure the answer, including the miss</span><span class="t-zh" lang="zh-Hans">度量回答，包括没提到的地方</span></h3>
+              <p class="t-en">Mention rate, top-pick rate, position, and share of voice. Also record the questions where the name never appears.</p>
+              <p class="t-zh" lang="zh-Hans">提及率、首选率、位次和声量。也记下名字一次都没出现的问题。</p>
             </div>
           </li>
           <li>
             <div>
-              <h3><span class="t-en">Iterate</span><span class="t-zh" lang="zh-Hans">迭代</span></h3>
-              <p class="t-en">When the score moves, change the intents, the knowledge, or the wording, and measure again.</p>
-              <p class="t-zh" lang="zh-Hans">分数变了，就改意图、知识或说法，然后再测一次。</p>
+              <h3><span class="t-en">Say what the sample cannot support</span><span class="t-zh" lang="zh-Hans">写明样本不能支持什么</span></h3>
+              <p class="t-en">One assistant, one run, and a personal demo sample are not a benchmark. Unverifiable claims stay off the page.</p>
+              <p class="t-zh" lang="zh-Hans">一个助手、一次运行、个人演示样本，不是基准。无法核实的说法不上页面。</p>
             </div>
           </li>
         </ol>
       </div>
-    </article>
+    </section>
+
+    <section class="section" id="offer" aria-labelledby="offer-title">
+      <div class="wrap">
+        <h2 id="offer-title"><span class="t-en">What I can do for you</span><span class="t-zh" lang="zh-Hans">我能做什么</span></h2>
+        <p class="answer t-en">Four kinds of work, each one already visible on this page. No extra clients or results are implied.</p>
+        <p class="answer t-zh" lang="zh-Hans">四类工作，每一类都能在这页上看到出处。没有另加的客户或成绩。</p>
+        <ul class="offers">
+          <li>
+            <h3><span class="t-en">AI product</span><span class="t-zh" lang="zh-Hans">AI 产品</span></h3>
+            <p class="t-en">Take an assistant from zero to one with the people who use it. That is the 工小财 work: relationship managers, two years, a major Chinese state-owned bank.</p>
+            <p class="t-zh" lang="zh-Hans">和真正使用的人一起，把助手从 0 做到 1。这就是工小财：客户经理，两年，某国有大行。</p>
+          </li>
+          <li>
+            <h3><span class="t-en">LLM and agent evaluation</span><span class="t-zh" lang="zh-Hans">大模型与智能体评测</span></h3>
+            <p class="t-en">A fixed set, labels, and a score you can compare. 工小财's evaluation framework produced the 91.5% intent accuracy. 衡策 has a 259-question labelled set and an 92.3% rule-routing baseline, plus 85 tests.</p>
+            <p class="t-zh" lang="zh-Hans">固定题集、标注，以及可以比较的分数。工小财的评测框架量出 91.5% 的意图准确率。衡策有 259 道已标注题、92.3% 的规则路由基线，以及 85 项测试。</p>
+          </li>
+          <li>
+            <h3><span class="t-en">Agent development</span><span class="t-zh" lang="zh-Hans">智能体开发</span></h3>
+            <p class="t-en">Intents and reusable skills, then the workflow around the model. 工小财 shipped 38 intents and 24 skills. 衡策 is a personal demo of an insurance-broker assistant. The samples are fictional. It is not a commercial product.</p>
+            <p class="t-zh" lang="zh-Hans">先有意图和可复用技能，再有模型周围的工作流。工小财有 38 个意图和 24 个技能。衡策是保险经纪人助手的个人演示，样例虚构，不是商业产品。</p>
+          </li>
+          <li>
+            <h3><span class="t-en">GEO audits</span><span class="t-zh" lang="zh-Hans">GEO 审计</span></h3>
+            <p class="t-en">An outside-in reading of what an assistant says, with the limits written on the page. The Macau hotel note is that kind of sample: one logged-out ChatGPT run, not a benchmark, and not affiliated with any company named.</p>
+            <p class="t-zh" lang="zh-Hans">从外部读助手说了什么，并把局限写在页面上。澳门酒店这篇就是这种样本：未登录的一次 ChatGPT，不是基准，也与文中任何公司没有关联。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <article class="section" id="geo" aria-labelledby="geo-title">
       <div class="wrap">
-        <p class="index">02 — <span class="t-en">Case study</span><span class="t-zh" lang="zh-Hans">案例研究</span></p>
         <h2 id="geo-title">
           <span class="t-en">Macau luxury hotels — AI visibility baseline (December 2026)</span>
           <span class="t-zh" lang="zh-Hans">澳门奢华酒店 — AI 可见度基线（2026年12月）</span>
         </h2>
-        <div class="prose">
-          <p class="t-en">This is an independent, outside-in observation of what one assistant said about Macau luxury hotels. It is not a comment on the hotels themselves, and it is not affiliated with Wynn or any company named. On 7 December 2026 I asked ChatGPT once, logged out. Twelve traveller questions. The scores use the ten generic ones. On those ten, Wynn’s mention rate was 50% (40% in English, 60% in Chinese), the top-pick rate was 10%, and the average position when Wynn was named was 2.25.</p>
-          <p class="t-zh" lang="zh-Hans">这是一次独立的外部观察，记录一个助手当时怎么谈论澳门的奢华酒店，不是对酒店本身的评价，也与永利或文中任何公司没有关联、未获其认可。2026年12月7日，我在未登录状态下问了一次 ChatGPT。一共 12 道旅客问题，分数用其中 10 道通用问题。在这 10 道里，永利的提及率是 50%（英文 40%，中文 60%），首选率是 10%，被提到时的平均位次是 2.25。</p>
-          <p class="t-en">Share of voice across those ten answers: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10. The English questions on family travel, a spa, and shopping never mention Wynn.</p>
-          <p class="t-zh" lang="zh-Hans">这 10 条回答里的声量：银河 10/10，金沙 8/10，新濠 8/10，永利 5/10，澳娱综合（SJM）4/10，美高梅 0/10。英文里关于家庭出行、水疗和购物的问题，回答都没有提到永利。</p>
-        </div>
+        <p class="answer t-en">On 7 December 2026, one logged-out ChatGPT run, Wynn's mention rate on ten generic traveller questions was 50% (English 40%, Chinese 60%). The top-pick rate was 10%. When Wynn was named, the average position was 2.25. This is an outside-in observation, not a comment on the hotels, and it is not affiliated with Wynn or any company named.</p>
+        <p class="answer t-zh" lang="zh-Hans">2026年12月7日，未登录的一次 ChatGPT。在 10 道通用旅客问题里，永利的提及率是 50%（英文 40%，中文 60%），首选率是 10%，被提到时的平均位次是 2.25。这是外部观察，不是对酒店的评价，也与永利或任何被点名的公司没有关联。</p>
+        <p class="t-en">Share of voice on those ten answers: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10. The English questions on family travel, a spa, and shopping never mention Wynn.</p>
+        <p class="t-zh" lang="zh-Hans">这 10 条回答的声量：银河 10/10，金沙 8/10，新濠 8/10，永利 5/10，澳娱综合（SJM）4/10，美高梅 0/10。英文里关于家庭出行、水疗和购物的问题，都没有提到永利。</p>
         <aside class="disclaimer">
-          <p class="t-en"><strong>Disclaimer.</strong> Independent personal study. Not affiliated with or endorsed by Wynn or any company named.</p>
-          <p class="t-zh" lang="zh-Hans"><strong>声明。</strong> 个人独立研究，与永利或文中提到的任何公司没有关联，也未获其认可或背书。</p>
+          <p class="t-en"><strong>Disclaimer.</strong> Independent personal study. Not affiliated with or endorsed by Wynn or any company named. A personal demo sample, not a benchmark.</p>
+          <p class="t-zh" lang="zh-Hans"><strong>声明。</strong> 个人独立研究，与永利或文中任何公司没有关联，也未获其认可或背书。个人演示样本，不是基准测试。</p>
         </aside>
-
         <dl class="metric-defs">
           <div>
             <dt><span class="t-en">Mention rate</span><span class="t-zh" lang="zh-Hans">提及率</span></dt>
-            <dd class="t-en">Share of the ten generic answers that name Wynn. English and Chinese are also shown apart.</dd>
-            <dd class="t-zh" lang="zh-Hans">10 道通用回答里提到永利的比例。英文和中文分开看。</dd>
+            <dd class="t-en">Share of the ten generic answers that name Wynn. English and Chinese are split only for Wynn.</dd>
+            <dd class="t-zh" lang="zh-Hans">10 道通用回答里提到永利的比例。中英文拆开只针对永利。</dd>
           </div>
           <div>
             <dt><span class="t-en">Top-pick rate</span><span class="t-zh" lang="zh-Hans">首选率</span></dt>
@@ -428,42 +451,31 @@
             <dd class="t-zh" lang="zh-Hans">10 道通用回答里，每个集团被点名的次数。</dd>
           </div>
         </dl>
-
-        <div id="audit-root">
-          <p id="audit-error" class="error" role="alert" hidden></p>
-          <div id="audit-meta"></div>
-          <div id="audit-charts"></div>
-          <div id="audit-table"></div>
-          <div id="audit-questions"></div>
-          <noscript>
-            <p class="t-en">The chart and the share-of-voice table load from <a href="data/geo_audit.json">data/geo_audit.json</a> and need JavaScript. The figures in the paragraphs above are the same reading.</p>
-            <p class="t-zh" lang="zh-Hans">图表和声量表从 <a href="data/geo_audit.json">data/geo_audit.json</a> 读取，需要 JavaScript。上面段落里的数字是同一次观察。</p>
-          </noscript>
+        <div class="chart-switch" role="group" id="chart-switch" aria-label="Chart">
+          <button type="button" id="view-voice" aria-pressed="true"><span class="t-en">Share of voice</span><span class="t-zh" lang="zh-Hans">声量</span></button>
+          <button type="button" id="view-lang" aria-pressed="false"><span class="t-en">English vs Chinese</span><span class="t-zh" lang="zh-Hans">英文与中文</span></button>
         </div>
-
-        <div class="three">
-          <section aria-labelledby="method-title">
-            <h3 id="method-title"><span class="t-en">Methodology</span><span class="t-zh" lang="zh-Hans">方法</span></h3>
-            <p class="t-en">ChatGPT only, logged out, one run, on 7 December 2026. Twelve traveller questions. The metrics use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. This is a personal demo sample, not a benchmark. The groups counted for share of voice are Galaxy, Sands, Melco, Wynn, SJM, and MGM. The file is <a href="data/geo_audit.json">data/geo_audit.json</a>.</p>
-            <p class="t-zh" lang="zh-Hans">只问了 ChatGPT，未登录，只跑一次，日期是 2026年12月7日。一共 12 道旅客问题，指标用其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。这是个人演示样本，不是基准测试。声量统计的集团是银河、金沙、新濠、永利、澳娱综合（SJM）和美高梅。数据在 <a href="data/geo_audit.json">data/geo_audit.json</a>。</p>
+        <div id="audit-error" class="error" role="alert" hidden></div>
+        <p id="audit-kicker" class="audit-kicker"></p>
+        <div id="audit-charts"></div>
+        <div id="audit-table"></div>
+        <noscript>
+          <p class="t-en">The chart reads <a href="data/geo_audit.json">data/geo_audit.json</a>. The paragraphs above already state the same figures.</p>
+          <p class="t-zh" lang="zh-Hans">图表读取 <a href="data/geo_audit.json">data/geo_audit.json</a>。上面的段落已经写了同样的数字。</p>
+        </noscript>
+        <div class="offers" style="margin-top:1.4rem">
+          <section>
+            <h3><span class="t-en">Methodology</span><span class="t-zh" lang="zh-Hans">方法</span></h3>
+            <p class="t-en">ChatGPT only, logged out, one run, on 7 December 2026. Twelve traveller questions. The metrics use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested.</p>
+            <p class="t-zh" lang="zh-Hans">只问了 ChatGPT，未登录，只跑一次，日期是 2026年12月7日。一共 12 道旅客问题，指标用其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。</p>
           </section>
-          <section aria-labelledby="limits-title">
-            <h3 id="limits-title"><span class="t-en">Limitations</span><span class="t-zh" lang="zh-Hans">局限</span></h3>
+          <section>
+            <h3><span class="t-en">Limitations</span><span class="t-zh" lang="zh-Hans">局限</span></h3>
             <ul class="limit-list">
               <li><span class="t-en">One assistant, one logged-out session, one date.</span><span class="t-zh" lang="zh-Hans">一个助手，一次未登录会话，一个日期。</span></li>
-              <li><span class="t-en">Twelve questions, and only the ten generic ones enter the scores.</span><span class="t-zh" lang="zh-Hans">一共 12 道题，只有 10 道通用问题进入分数。</span></li>
+              <li><span class="t-en">Only the ten generic questions enter the scores.</span><span class="t-zh" lang="zh-Hans">只有 10 道通用问题进入分数。</span></li>
               <li><span class="t-en">Perplexity, DeepSeek, and Doubao were not tested.</span><span class="t-zh" lang="zh-Hans">没有测试 Perplexity、DeepSeek 和豆包。</span></li>
-              <li><span class="t-en">Answers vary. Asked again, the same question can move.</span><span class="t-zh" lang="zh-Hans">回答会变。同一道题再问一次，结果也可能动。</span></li>
-              <li><span class="t-en">A personal demo sample, not a benchmark.</span><span class="t-zh" lang="zh-Hans">个人演示样本，不是基准测试。</span></li>
-            </ul>
-          </section>
-          <section aria-labelledby="next-title">
-            <h3 id="next-title"><span class="t-en">What I would do next</span><span class="t-zh" lang="zh-Hans">下一步我会做什么</span></h3>
-            <ul class="next-list">
-              <li><span class="t-en"><strong>Entity consistency.</strong> One canonical name, in English and Chinese, everywhere a model might read.</span><span class="t-zh" lang="zh-Hans"><strong>实体一致。</strong> 中英文各用一个规范名称，放在模型可能读到的地方。</span></li>
-              <li><span class="t-en"><strong>FAQ and short citable answers.</strong> Including, in English, the family, spa, and shopping trips this session never connected to Wynn.</span><span class="t-zh" lang="zh-Hans"><strong>FAQ 和短的可引用答案。</strong> 包括这次会话里，英文没有把永利和家庭、水疗、购物连起来的那些问题。</span></li>
-              <li><span class="t-en"><strong>Schema markup.</strong> So the entity and its facts are machine-readable.</span><span class="t-zh" lang="zh-Hans"><strong>结构化数据标记。</strong> 让实体和事实可被机器读取。</span></li>
-              <li><span class="t-en"><strong>A monitoring cadence.</strong> Re-run the baseline on a schedule, not once.</span><span class="t-zh" lang="zh-Hans"><strong>监测节奏。</strong> 按周期重跑基线，而不是只测一次。</span></li>
+              <li><span class="t-en">Asked again, the same question can move. This is not a benchmark.</span><span class="t-zh" lang="zh-Hans">再问一次，同一道题也可能变。这不是基准测试。</span></li>
             </ul>
           </section>
         </div>
@@ -472,48 +484,53 @@
 
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
-        <p class="index">03 — <span class="t-en">Projects</span><span class="t-zh" lang="zh-Hans">项目</span></p>
-        <h2 id="projects-title"><span class="t-en">A personal demo, not a product</span><span class="t-zh" lang="zh-Hans">个人演示，不是产品</span></h2>
-        <article class="project">
-          <h3 lang="zh-Hans">衡策 <span lang="en">Hengce</span></h3>
-          <p class="t-en">衡策 is a personal demo of an assistant for an insurance broker. The samples are fictional. This is not a production system, and it is not a commercial product.</p>
-          <p class="t-zh" lang="zh-Hans">衡策是我的个人演示：一个面向保险经纪人的助手。样例是虚构的。它不是生产系统，也不是商业产品。</p>
-          <p class="not-prod">
-            <span class="t-en">Personal demo · fictional samples · not production · not commercial.</span>
-            <span class="t-zh" lang="zh-Hans">个人演示 · 虚构样例 · 非生产 · 非商业。</span>
-          </p>
-          <ul>
-            <li><span class="t-en">259-question labelled evaluation set</span><span class="t-zh" lang="zh-Hans">259 道已标注的评测题</span></li>
-            <li><span class="t-en">92.3% rule-routing baseline on that set</span><span class="t-zh" lang="zh-Hans">该题集上的规则路由基线 92.3%</span></li>
-            <li><span class="t-en">85 tests</span><span class="t-zh" lang="zh-Hans">85 项测试</span></li>
-          </ul>
-          <p>
-            <a class="url" href="https://hengce-assistant.onrender.com/">https://hengce-assistant.onrender.com/</a>
-          </p>
-        </article>
+        <h2 id="projects-title"><span class="t-en">衡策 Hengce, a personal demo</span><span class="t-zh" lang="zh-Hans">衡策 Hengce，个人演示</span></h2>
+        <p class="answer t-en">衡策 is a personal demo of an assistant for an insurance broker. The samples are fictional. It is not a production system and not a commercial product. It has a 259-question labelled evaluation set, a 92.3% rule-routing baseline on that set, and 85 tests.</p>
+        <p class="answer t-zh" lang="zh-Hans">衡策是面向保险经纪人的助手的个人演示。样例是虚构的。它不是生产系统，也不是商业产品。它有 259 道已标注评测题，该题集上的规则路由基线是 92.3%，另有 85 项测试。</p>
+        <ul class="metrics">
+          <li>
+            <span class="num" data-count="259">259</span>
+            <span class="lbl t-en">labelled questions</span>
+            <span class="lbl t-zh" lang="zh-Hans">道已标注题</span>
+          </li>
+          <li>
+            <span class="num" data-count="92.3" data-decimals="1" data-suffix="%">92.3%</span>
+            <span class="lbl t-en">rule-routing baseline</span>
+            <span class="lbl t-zh" lang="zh-Hans">规则路由基线</span>
+          </li>
+          <li>
+            <span class="num" data-count="85">85</span>
+            <span class="lbl t-en">tests</span>
+            <span class="lbl t-zh" lang="zh-Hans">项测试</span>
+          </li>
+        </ul>
+        <p class="not-prod">
+          <span class="t-en">Personal demo. Fictional samples. Not production. Not commercial.</span>
+          <span class="t-zh" lang="zh-Hans">个人演示。虚构样例。非生产。非商业。</span>
+        </p>
+        <p><a class="url" href="https://hengce-assistant.onrender.com/">https://hengce-assistant.onrender.com/</a></p>
       </div>
     </section>
 
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <p class="index">04 — <span class="t-en">Skills</span><span class="t-zh" lang="zh-Hans">技能</span></p>
-        <h2 id="skills-title"><span class="t-en">What I do with a model</span><span class="t-zh" lang="zh-Hans">我拿模型做什么</span></h2>
-        <p class="prose t-en">The through-line is intent design, evaluation, and the workflow around a model — from a programming background, practiced as product management.</p>
-        <p class="prose t-zh" lang="zh-Hans">一条线串下来：意图设计、评测，以及模型周围的工作流。编程出身，以产品经理的方式来做。</p>
-        <ul class="skill-list">
+        <h2 id="skills-title"><span class="t-en">Skills</span><span class="t-zh" lang="zh-Hans">技能</span></h2>
+        <p class="answer t-en">Intent design, evaluation, and the workflow around a model. Programming first, practiced as product management.</p>
+        <p class="answer t-zh" lang="zh-Hans">意图设计、评测，以及模型周围的工作流。编程出身，以产品的方式来做。</p>
+        <ul class="skills">
           <li>
-            <h3><span class="t-en">Intent &amp; knowledge design</span><span class="t-zh" lang="zh-Hans">意图与知识设计</span></h3>
-            <p class="t-en">Turn what users ask into a shared intent map, and a knowledge structure an assistant can answer from.</p>
-            <p class="t-zh" lang="zh-Hans">把用户要办的事写成业务共用的意图，并把知识组织到答得出来。</p>
+            <h3><span class="t-en">Intent and knowledge design</span><span class="t-zh" lang="zh-Hans">意图与知识设计</span></h3>
+            <p class="t-en">A shared map of what users are trying to do, and knowledge an assistant can answer from.</p>
+            <p class="t-zh" lang="zh-Hans">把用户要办的事写成共用的意图，并把知识组织到答得出来。</p>
           </li>
           <li>
             <h3><span class="t-en">LLM evaluation</span><span class="t-zh" lang="zh-Hans">大模型评测</span></h3>
-            <p class="t-en">Fixed question sets, labels, and scores that tell you whether a change helped.</p>
-            <p class="t-zh" lang="zh-Hans">固定题集、标注和分数，用来判断一次改动有没有变好。</p>
+            <p class="t-en">Fixed questions, labels, and a score that says whether a change helped.</p>
+            <p class="t-zh" lang="zh-Hans">固定题、标注，以及能说明改动是否变好的分数。</p>
           </li>
           <li>
-            <h3><span class="t-en">AI agents &amp; workflow automation</span><span class="t-zh" lang="zh-Hans">AI 智能体与工作流自动化</span></h3>
-            <p class="t-en">Skills, tools, and handoffs that complete a task instead of only chatting.</p>
+            <h3><span class="t-en">AI agents and workflow</span><span class="t-zh" lang="zh-Hans">AI 智能体与工作流</span></h3>
+            <p class="t-en">Skills, tools, and handoffs that finish a task instead of only chatting.</p>
             <p class="t-zh" lang="zh-Hans">用技能、工具和交接把一件事做完，而不只是对话。</p>
           </li>
           <li>
@@ -524,25 +541,76 @@
           <li>
             <h3><span class="t-en">Recommender systems</span><span class="t-zh" lang="zh-Hans">推荐系统</span></h3>
             <p class="t-en">Ranking and matching when the next item is the decision.</p>
-            <p class="t-zh" lang="zh-Hans">当事关「下一项是什么」时的排序与匹配。</p>
+            <p class="t-zh" lang="zh-Hans">当事关下一项是什么时的排序与匹配。</p>
           </li>
           <li>
             <h3><span class="t-en">Product management</span><span class="t-zh" lang="zh-Hans">产品管理</span></h3>
-            <p class="t-en">Problem framing, scope, and shipping with the people who run the operation.</p>
-            <p class="t-zh" lang="zh-Hans">界定问题、划定范围，和真正运转业务的人一起交付。</p>
+            <p class="t-en">Problem, scope, and shipping with the people who run the operation.</p>
+            <p class="t-zh" lang="zh-Hans">界定问题、划定范围，和运转业务的人一起交付。</p>
           </li>
           <li>
             <h3><span class="t-en">Stakeholder training at scale</span><span class="t-zh" lang="zh-Hans">大规模干系人培训</span></h3>
-            <p class="t-en">Teaching the people who use the system, in numbers large enough that the design has to travel without you in the room.</p>
+            <p class="t-en">Teaching the people who use the system, in numbers large enough that the design has to travel.</p>
             <p class="t-zh" lang="zh-Hans">培训使用系统的人，规模大到设计必须自己能传开。</p>
           </li>
         </ul>
       </div>
     </section>
 
+    <section class="section" id="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <h2 id="path-title"><span class="t-en">Path</span><span class="t-zh" lang="zh-Hans">路径</span></h2>
+        <p class="answer t-en">A sequence of facts already on this page. Years are given only where this page already states them.</p>
+        <p class="answer t-zh" lang="zh-Hans">下面是这页已经写过的事实，按顺序排。年份只写页面上已经有的。</p>
+        <ol class="path">
+          <li>
+            <div>
+              <h3><span class="t-en">Programmer, then product manager</span><span class="t-zh" lang="zh-Hans">程序员，然后是产品经理</span></h3>
+              <p class="t-en">The product work sits on a programming background: Python, Java, and SQL.</p>
+              <p class="t-zh" lang="zh-Hans">产品工作建在编程背景上：Python、Java 和 SQL。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3><span class="t-en">Sixteen years in bank technology</span><span class="t-zh" lang="zh-Hans">银行科技十六年</span></h3>
+              <p class="t-en">At a major Chinese state-owned bank. The employer is unnamed on this public page.</p>
+              <p class="t-zh" lang="zh-Hans">在某国有大行。这个公开页面不写雇主的名字。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3><span class="t-en">Two years on 工小财</span><span class="t-zh" lang="zh-Hans">工小财的两年</span></h3>
+              <p class="t-en">From zero to one, for relationship managers. About 50,000 users and more than 30 million calls.</p>
+              <p class="t-zh" lang="zh-Hans">面向客户经理，从 0 到 1。大约 5 万用户，调用超过 3000 万次。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3><span class="t-en">Intent + Skill rebuild</span><span class="t-zh" lang="zh-Hans">「意图 + 技能」重建</span></h3>
+              <p class="t-en">38 standard intents, 24 reusable skills, an evaluation framework, and 91.5% intent accuracy.</p>
+              <p class="t-zh" lang="zh-Hans">38 个标准意图，24 个可复用技能，一套评测框架，意图准确率 91.5%。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3><span class="t-en">衡策, on my own time</span><span class="t-zh" lang="zh-Hans">衡策，自己做的演示</span></h3>
+              <p class="t-en">A personal demo. Fictional samples. 259 labelled questions, 92.3% rule-routing baseline, 85 tests.</p>
+              <p class="t-zh" lang="zh-Hans">个人演示。虚构样例。259 道已标注题，92.3% 规则路由基线，85 项测试。</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3><span class="t-en">7 December 2026, Macau</span><span class="t-zh" lang="zh-Hans">2026年12月7日，澳门</span></h3>
+              <p class="t-en">One logged-out ChatGPT reading of luxury-hotel answers. A sample, with the limits written beside the chart.</p>
+              <p class="t-zh" lang="zh-Hans">未登录的一次 ChatGPT，读奢华酒店的回答。是样本，局限写在图表旁边。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
-        <p class="index">05 — <span class="t-en">FAQ</span><span class="t-zh" lang="zh-Hans">问答</span></p>
         <h2 id="faq-title"><span class="t-en">Short answers</span><span class="t-zh" lang="zh-Hans">短答案</span></h2>
         <ul class="faq-list">
           <li>
@@ -552,8 +620,13 @@
           </li>
           <li>
             <h3><span class="t-en">How is GEO different from SEO?</span><span class="t-zh" lang="zh-Hans">GEO 和 SEO 有什么不同？</span></h3>
-            <p class="t-en">SEO earns a ranked link on a search results page. GEO earns an accurate mention or citation inside a generated answer, where the reader may never see a list of links. The work shifts to short sourced answers, consistent names, and an evaluation of the model's words. Citation inside a private assistant is this kind of work. It is not public-web SEO.</p>
-            <p class="t-zh" lang="zh-Hans">SEO 争取的是搜索结果页上的排名和链接。GEO 争取的是生成式回答里的准确提及或引用，读者可能根本看不到一列链接。工作转向短而有来源的答案、一致的名称，以及对模型原文的评测。私有助手内部的引用也属于这类工作，它不是公开网页上的 SEO。</p>
+            <p class="t-en">SEO earns a ranked link on a search results page. GEO earns an accurate mention or citation inside a generated answer, where the reader may never see a list of links. Citation inside a private assistant is this kind of work. It is not public-web SEO.</p>
+            <p class="t-zh" lang="zh-Hans">SEO 争取的是搜索结果页上的排名和链接。GEO 争取的是生成式回答里的准确提及或引用，读者可能根本看不到一列链接。私有助手内部的引用也属于这类工作，它不是公开网页上的 SEO。</p>
+          </li>
+          <li>
+            <h3><span class="t-en">How does Flora Huang do GEO?</span><span class="t-zh" lang="zh-Hans">黄湘影怎么做 GEO？</span></h3>
+            <p class="t-en">Name the entity once in each language. Write a short answer a model can quote. Keep the page and the data file on the same facts. Measure what an assistant actually said, including the miss. State what the sample cannot support. The Macau note is one logged-out ChatGPT run on 7 December 2026, not a benchmark.</p>
+            <p class="t-zh" lang="zh-Hans">中英文名称各定一次。写成模型可以引用的短答案。页面和数据文件说同一件事。度量助手实际说了什么，包括没提到的地方。写明样本不能支持什么。澳门这篇是 2026年12月7日、未登录的一次 ChatGPT，不是基准测试。</p>
           </li>
           <li>
             <h3><span class="t-en">Was the 工小财 citation work public SEO?</span><span class="t-zh" lang="zh-Hans">工小财的引用工作是公开 SEO 吗？</span></h3>
@@ -561,9 +634,9 @@
             <p class="t-zh" lang="zh-Hans">不是。让工小财被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。</p>
           </li>
           <li>
-            <h3><span class="t-en">Is this Macau reading a benchmark?</span><span class="t-zh" lang="zh-Hans">这篇澳门观察是基准测试吗？</span></h3>
-            <p class="t-en">No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample. The figures are what that session said, read from outside, and they are not affiliated with Wynn or any company named.</p>
-            <p class="t-zh" lang="zh-Hans">不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本。数字是那一次会话说了什么，从外部记录，与永利或文中任何公司没有关联。</p>
+            <h3><span class="t-en">Is the Macau hotel reading a benchmark?</span><span class="t-zh" lang="zh-Hans">这篇澳门观察是基准测试吗？</span></h3>
+            <p class="t-en">No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample, not affiliated with Wynn or any company named.</p>
+            <p class="t-zh" lang="zh-Hans">不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本，与永利或文中任何公司没有关联。</p>
           </li>
         </ul>
       </div>
@@ -572,11 +645,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p class="footer-name"><span lang="en">Flora Huang</span> · <span lang="zh-Hans">黄湘影</span></p>
-      <p>
-        <span class="t-en">AI product manager, Guangzhou.</span>
-        <span class="t-zh" lang="zh-Hans">AI 产品经理，广州。</span>
-      </p>
+      <p class="footer-name"><span lang="en">Flora Huang</span> <span lang="zh-Hans">黄湘影</span></p>
+      <p><span class="t-en">AI product manager, Guangzhou.</span><span class="t-zh" lang="zh-Hans">AI 产品经理，广州。</span></p>
       <ul class="footer-links">
         <li><a rel="me" href="mailto:xiangyinghuang393@gmail.com">xiangyinghuang393@gmail.com</a></li>
         <li><a rel="me" href="https://www.linkedin.com/in/flora-huang-a3123a122/">LinkedIn</a></li>

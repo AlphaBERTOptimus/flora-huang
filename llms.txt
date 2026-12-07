@@ -20,6 +20,23 @@ She also led work so the assistant was correctly recommended and cited inside th
 
 Method: intents → knowledge structure → citable answers → evaluation → iterate.
 
+## How she does GEO
+
+1. Name the entity once, in English and in Chinese.
+2. Write a short answer a model can quote, with the subject, the number, and the date.
+3. Keep the page, the chart, the JSON-LD, and this file on the same facts.
+4. Measure what an assistant said, including questions where the name never appears.
+5. State what the sample cannot support. One run is not a benchmark. Unverifiable claims are not stated as facts.
+
+## What she can do
+
+Only work already shown on the page:
+
+- AI product: 工小财, zero to one, for relationship managers, over two years, at a major Chinese state-owned bank.
+- LLM and agent evaluation: the 工小财 evaluation framework (91.5% intent accuracy after the Intent + Skill rebuild) and the 衡策 259-question labelled set (92.3% rule-routing baseline, 85 tests).
+- Agent development: 38 standard intents and 24 reusable skills. 衡策 is a personal demo with fictional samples, not a commercial product.
+- GEO audits: the Macau reading below, with its limits.
+
 ## GEO case study
 
 Title: Macau luxury hotels — AI visibility baseline (December 2026).

@@ -1,5 +1,24 @@
 User-agent: *
 Allow: /
 
+# Search and answer-engine crawlers are welcome. Training crawlers are not blocked.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 # After the site has a public URL, uncomment the next line and replace the host.
 # Sitemap: https://YOUR_SITE.onrender.com/sitemap.xml
