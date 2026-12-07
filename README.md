@@ -16,7 +16,11 @@ Open http://127.0.0.1:47321/
 
 Serve the folder over HTTP. Opening `index.html` as a `file://` URL will not load `data/geo_audit.json`, and the case-study charts will show an error instead of the table.
 
-The language toggle stores `en` or `zh` in `localStorage` under `flora-lang`. The theme toggle stores `light` or `dark` under `flora-theme`. If neither was chosen, the page follows the system color scheme.
+The language toggle stores `en` or `zh` in `localStorage` under `flora-lang`. The theme toggle stores `light` or `dark` under `flora-theme`. With no saved choice, the page opens dark.
+
+The portrait is a monogram at `images/portrait.svg`. To use a headshot, add the image file and point the `img` in the hero at it. Do not substitute a generated face.
+
+Wording held back for confirmation: bank technology is "over a decade", not a specific year count. Languages are "Mandarin and Cantonese; English (professional working); Japanese JLPT N2."
 
 ## Sources
 

@@ -299,7 +299,7 @@
     button.setAttribute("aria-pressed", dark ? "true" : "false");
     button.setAttribute("aria-label", dark ? UI[lang].themeLight : UI[lang].themeDark);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#0c1416" : "#e6eef0");
+    if (meta) meta.setAttribute("content", dark ? "#070b10" : "#e7eef0");
   }
 
   function applyTheme(theme) {
@@ -327,9 +327,103 @@
     renderAudit();
   });
 
+  function startField() {
+    var canvas = document.getElementById("field");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var nodes = [];
+    function size() {
+      var parent = canvas.parentElement;
+      var w = parent.clientWidth;
+      var h = parent.clientHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w: w, h: h };
+    }
+    function seed(w, h) {
+      nodes = [];
+      var count = Math.max(26, Math.min(64, Math.round(w * h / 22000)));
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28
+        });
+      }
+    }
+    var box = size();
+    seed(box.w, box.h);
+    var running = true;
+    function frame() {
+      if (!running) return;
+      var w = canvas.clientWidth;
+      var h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      var i, j, a, b, dx, dy, dist;
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        if (!reduce) {
+          a.x += a.vx;
+          a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+        }
+        for (j = i + 1; j < nodes.length; j++) {
+          b = nodes[j];
+          dx = a.x - b.x;
+          dy = a.y - b.y;
+          dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.strokeStyle = "rgba(126,240,228," + ((1 - dist / 130) * 0.38) + ")";
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        ctx.fillStyle = i % 5 === 0 ? "#f0c27a" : "#7ef0e4";
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, i % 5 === 0 ? 2.6 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    frame();
+    window.addEventListener("resize", function () {
+      var next = size();
+      seed(next.w, next.h);
+      if (reduce) frame();
+    });
+  }
+
+  function watchReveal() {
+    var nodes = document.querySelectorAll(".section, .hero-art, .diagram, .shot");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nodes.forEach(function (node) { node.classList.add("reveal"); });
+    if (reduce || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (node) { node.classList.add("in"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    nodes.forEach(function (node) { observer.observe(node); });
+  }
+
   applyLang(lang);
   syncThemeLabel();
   watchCounts();
+  startField();
+  watchReveal();
 
   fetch("data/geo_audit.json", { headers: { Accept: "application/json" } })
     .then(function (response) {

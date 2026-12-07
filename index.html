@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
   <meta name="author" content="Flora Huang">
   <meta name="robots" content="index, follow">
   <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#e6eef0">
+  <meta name="theme-color" content="#070b10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Flora Huang">
   <meta property="og:locale" content="en_US">
@@ -31,10 +31,9 @@
   <script>
     (function () {
       try {
+        document.documentElement.classList.add("js");
         var theme = localStorage.getItem("flora-theme");
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        }
+        if (theme !== "light" && theme !== "dark") theme = "dark";
         document.documentElement.setAttribute("data-theme", theme);
         if (localStorage.getItem("flora-lang") === "zh") {
           document.documentElement.lang = "zh-Hans";
@@ -61,7 +60,7 @@
         "name": "Flora Huang",
         "alternateName": ["黄湘影", "Flora Huang"],
         "jobTitle": "AI Product Manager",
-        "description": "AI product manager in Guangzhou. Programmer turned product manager, with 16 years in bank technology at a major Chinese state-owned bank. She works on AI assistants, agent workflows, LLM evaluation, and generative engine optimization.",
+        "description": "AI product manager in Guangzhou. Programmer turned product manager, with over a decade in bank technology at a major Chinese state-owned bank. She works on AI assistants, agent workflows, LLM evaluation, and generative engine optimization.",
         "email": "mailto:xiangyinghuang393@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -250,7 +249,15 @@
 
   <main id="main">
     <header class="hero" id="top">
-      <div class="wrap">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+        <figure class="portrait">
+          <!-- Headshot slot: replace images/portrait.svg with a photo and point this src at it. Do not use a generated face. -->
+          <img src="images/portrait.svg" width="112" height="112" alt="FH monogram for Flora Huang. Replace this file with a professional headshot.">
+          <figcaption><span class="t-en">Headshot slot. The mark is a monogram until a photo is added.</span><span class="t-zh" lang="zh-Hans">头像位置。在放入照片之前，这里是字母缩写。</span></figcaption>
+        </figure>
         <p class="role"><span class="t-en">AI product manager in Guangzhou</span><span class="t-zh" lang="zh-Hans">广州的 AI 产品经理</span></p>
         <h1 id="person-name">
           <span lang="en">Flora Huang</span>
@@ -258,8 +265,8 @@
         </h1>
         <p class="lede t-en">I make AI assistants understand users — and make brands understood by AI.</p>
         <p class="lede t-zh" lang="zh-Hans">我让 AI 助手理解用户——也让品牌被 AI 理解。</p>
-        <p class="deck t-en">Programmer turned product manager. Sixteen years in bank technology at a major Chinese state-owned bank. The work is AI product, agents and workflows, LLM evaluation, and GEO.</p>
-        <p class="deck t-zh" lang="zh-Hans">程序员转型的产品经理。在某国有大行从事银行科技工作十六年。做的是 AI 产品、智能体与工作流、大模型评测，以及 GEO。</p>
+        <p class="deck t-en">Programmer turned product manager. Over a decade in bank technology at a major Chinese state-owned bank. The work is AI product, agents and workflows, LLM evaluation, and GEO.</p>
+        <p class="deck t-zh" lang="zh-Hans">程序员转型的产品经理。在某国有大行从事银行科技工作十余年。做的是 AI 产品、智能体与工作流、大模型评测，以及 GEO。</p>
         <ul class="contact">
           <li><a rel="me" href="mailto:xiangyinghuang393@gmail.com">xiangyinghuang393@gmail.com</a></li>
           <li><a rel="me" href="https://www.linkedin.com/in/flora-huang-a3123a122/">LinkedIn</a></li>
@@ -268,7 +275,7 @@
         <dl class="facts">
           <div>
             <dt><span class="t-en">Languages</span><span class="t-zh" lang="zh-Hans">语言</span></dt>
-            <dd><span class="t-en">Cantonese and Mandarin, native. English, fluent. Japanese, JLPT N2.</span><span class="t-zh" lang="zh-Hans">粤语和普通话，母语。英语流利。日语 JLPT N2。</span></dd>
+            <dd><span class="t-en">Mandarin and Cantonese; English (professional working); Japanese JLPT N2.</span><span class="t-zh" lang="zh-Hans">普通话和粤语；英语（专业工作水平）；日语 JLPT N2。</span></dd>
           </div>
           <div>
             <dt><span class="t-en">Education</span><span class="t-zh" lang="zh-Hans">教育</span></dt>
@@ -285,6 +292,34 @@
             <dd><span class="t-en">AI product. GEO. AI agents and workflow. LLM evaluation.</span><span class="t-zh" lang="zh-Hans">AI 产品。GEO。AI 智能体与工作流。大模型评测。</span></dd>
           </div>
         </dl>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 420" class="graph">
+            <g fill="none" stroke="#7ef0e4" stroke-width="1.2" opacity="0.85">
+              <path d="M70 210 H150"/><path d="M270 120 H330"/><path d="M270 210 H340"/><path d="M270 300 H330"/>
+              <path d="M210 210 L270 120"/><path d="M210 210 H270"/><path d="M210 210 L270 300"/>
+              <path d="M150 140 L210 210"/><path d="M150 210 H210"/><path d="M150 280 L210 210"/>
+            </g>
+            <g font-family="Instrument Sans, sans-serif" font-size="13" fill="#f2f7f7">
+              <circle cx="70" cy="210" r="28" fill="#102026" stroke="#f0c27a"/>
+              <text x="70" y="214" text-anchor="middle">Ask</text>
+              <circle cx="150" cy="140" r="8" fill="#7ef0e4"/>
+              <circle cx="150" cy="210" r="8" fill="#7ef0e4"/>
+              <circle cx="150" cy="280" r="8" fill="#7ef0e4"/>
+              <circle cx="210" cy="210" r="36" fill="#102026" stroke="#7ef0e4" stroke-width="2"/>
+              <text x="210" y="206" text-anchor="middle">Intent</text>
+              <text x="210" y="222" text-anchor="middle">38</text>
+              <circle cx="300" cy="120" r="22" fill="#102026" stroke="#7ef0e4"/>
+              <circle cx="310" cy="210" r="22" fill="#102026" stroke="#7ef0e4"/>
+              <circle cx="300" cy="300" r="22" fill="#102026" stroke="#7ef0e4"/>
+              <text x="300" y="124" text-anchor="middle">Skill</text>
+              <text x="310" y="214" text-anchor="middle">Skill</text>
+              <text x="300" y="304" text-anchor="middle">Skill</text>
+              <rect x="348" y="188" width="64" height="44" rx="10" fill="#102026" stroke="#f0c27a"/>
+              <text x="380" y="214" text-anchor="middle">Answer</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </header>
 
@@ -331,6 +366,20 @@
         </h2>
         <p class="answer t-en">Over two years I led 工小财 from zero to one: an AI wealth assistant for relationship managers at a major Chinese state-owned bank. An evaluation framework sat under the work. After a rebuild on an Intent + Skill architecture, intent accuracy reached 91.5%.</p>
         <p class="answer t-zh" lang="zh-Hans">两年里，我在某国有大行把面向客户经理的 AI 财富助手「工小财」从 0 带到 1。这套工作下面有评测框架。按「意图 + 技能」架构重建之后，意图准确率达到 91.5%。</p>
+        <figure class="diagram" id="gongxiaocai-diagram">
+          <figcaption><span class="t-en">How 工小财 is shaped. Generic diagram. No internal system names.</span><span class="t-zh" lang="zh-Hans">工小财的形状。通用示意图，没有内部系统名称。</span></figcaption>
+          <ol class="flow">
+            <li><span class="t-en">User question</span><span class="t-zh" lang="zh-Hans">用户问题</span></li>
+            <li><span class="t-en">Intent recognition</span><span class="t-zh" lang="zh-Hans">意图识别</span><strong>38</strong></li>
+            <li><span class="t-en">Skill routing</span><span class="t-zh" lang="zh-Hans">技能路由</span><strong>24</strong></li>
+            <li><span class="t-en">Answer</span><span class="t-zh" lang="zh-Hans">回答</span></li>
+          </ol>
+          <ul class="outcomes">
+            <li><strong>~50,000</strong><span class="t-en">users</span><span class="t-zh" lang="zh-Hans">用户</span></li>
+            <li><strong>30M+</strong><span class="t-en">calls</span><span class="t-zh" lang="zh-Hans">次调用</span></li>
+            <li><strong>91.5%</strong><span class="t-en">intent accuracy</span><span class="t-zh" lang="zh-Hans">意图准确率</span></li>
+          </ul>
+        </figure>
         <aside class="callout">
           <p class="t-en"><strong>This was internal, not public-web SEO.</strong> I also led the work that got 工小财 correctly recommended and cited inside the bank's customer-facing large language model. It was GEO-like work on an internal generative engine.</p>
           <p class="t-zh" lang="zh-Hans"><strong>这是内部工作，不是公开网页上的 SEO。</strong> 我还负责让工小财在该行面向客户的大模型里被正确推荐、正确引用。这是在内部生成式引擎上做的、接近 GEO 的工作。</p>
@@ -345,43 +394,30 @@
         <h2 id="method-title"><span class="t-en">How I do GEO</span><span class="t-zh" lang="zh-Hans">我怎么做 GEO</span></h2>
         <p class="answer t-en">GEO, for me, is making one fact easy to quote and then checking what an assistant actually said. It is not a promise that a model will mention a brand.</p>
         <p class="answer t-zh" lang="zh-Hans">对我来说，GEO 是把一件事实写成容易被引用的话，再去核对助手实际说了什么。它不是保证模型会提到某个品牌。</p>
-        <ol class="steps">
+        <ol class="flow geo-flow">
           <li>
-            <div>
-              <h3><span class="t-en">Name the entity once</span><span class="t-zh" lang="zh-Hans">名称只定一次</span></h3>
-              <p class="t-en">One canonical name in English and one in Chinese, used the same way on the page, in the data, and in the summary.</p>
-              <p class="t-zh" lang="zh-Hans">英文一个规范名，中文一个规范名。页面、数据文件和摘要用同一种说法。</p>
-            </div>
+            <h3><span class="t-en">Intents</span><span class="t-zh" lang="zh-Hans">意图</span></h3>
+            <p class="t-en">Name what the person is trying to do, in language the business shares.</p>
+            <p class="t-zh" lang="zh-Hans">用业务共用的语言，写清人要办的事。</p>
           </li>
           <li>
-            <div>
-              <h3><span class="t-en">Write the sentence that can be quoted</span><span class="t-zh" lang="zh-Hans">写成可以引用的句子</span></h3>
-              <p class="t-en">A short answer that names the subject, the number, and the date, so a model does not have to guess the unit.</p>
-              <p class="t-zh" lang="zh-Hans">短答案里写上主体、数字和日期，模型就不必去猜单位。</p>
-            </div>
+            <h3><span class="t-en">Citable content and schema</span><span class="t-zh" lang="zh-Hans">可引用的内容与结构化数据</span></h3>
+            <p class="t-en">A short answer with the subject, the number, and the date. Schema that matches the words on the page.</p>
+            <p class="t-zh" lang="zh-Hans">短答案写上主体、数字和日期。结构化数据和页面上的话一致。</p>
           </li>
           <li>
-            <div>
-              <h3><span class="t-en">Keep the facts identical</span><span class="t-zh" lang="zh-Hans">事实保持一致</span></h3>
-              <p class="t-en">The visible paragraph, the chart, the JSON-LD, and llms.txt should not disagree.</p>
-              <p class="t-zh" lang="zh-Hans">正文、图表、JSON-LD 和 llms.txt 不能各说各的。</p>
-            </div>
+            <h3><span class="t-en">Measurement</span><span class="t-zh" lang="zh-Hans">度量</span></h3>
+            <p class="t-en">Record what an assistant said, and where the name never appeared.</p>
+            <p class="t-zh" lang="zh-Hans">记下助手说了什么，以及名字没有出现的地方。</p>
           </li>
           <li>
-            <div>
-              <h3><span class="t-en">Measure the answer, including the miss</span><span class="t-zh" lang="zh-Hans">度量回答，包括没提到的地方</span></h3>
-              <p class="t-en">Mention rate, top-pick rate, position, and share of voice. Also record the questions where the name never appears.</p>
-              <p class="t-zh" lang="zh-Hans">提及率、首选率、位次和声量。也记下名字一次都没出现的问题。</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3><span class="t-en">Say what the sample cannot support</span><span class="t-zh" lang="zh-Hans">写明样本不能支持什么</span></h3>
-              <p class="t-en">One assistant, one run, and a personal demo sample are not a benchmark. Unverifiable claims stay off the page.</p>
-              <p class="t-zh" lang="zh-Hans">一个助手、一次运行、个人演示样本，不是基准。无法核实的说法不上页面。</p>
-            </div>
+            <h3><span class="t-en">Automation</span><span class="t-zh" lang="zh-Hans">自动化</span></h3>
+            <p class="t-en">Run the same reading again on a cadence, instead of once. One run is still not a benchmark.</p>
+            <p class="t-zh" lang="zh-Hans">按节奏重跑同一次观察，而不是只测一次。一次运行仍然不是基准。</p>
           </li>
         </ol>
+        <p class="t-en">Unverifiable claims stay off the page. A personal demo sample does not become a finding by being drawn as a diagram.</p>
+        <p class="t-zh" lang="zh-Hans">无法核实的说法不上页面。画成图，也不会把个人演示样本变成研究结论。</p>
       </div>
     </section>
 
@@ -504,6 +540,15 @@
             <span class="lbl t-zh" lang="zh-Hans">项测试</span>
           </li>
         </ul>
+        <figure class="shot">
+          <img src="images/hengce-demo.png" width="1280" height="800" alt="Screenshot of the public 衡策 Hengce demo. The dialogue on screen is a fictional sample.">
+          <figcaption><span class="t-en">The public demo. The dialogue is a fictional sample. Not a commercial product.</span><span class="t-zh" lang="zh-Hans">公开演示。对话是虚构样例。不是商业产品。</span></figcaption>
+        </figure>
+        <ol class="flow">
+          <li><span class="t-en">Labelled set</span><span class="t-zh" lang="zh-Hans">已标注题集</span><strong>259</strong></li>
+          <li><span class="t-en">Rule-routing baseline</span><span class="t-zh" lang="zh-Hans">规则路由基线</span><strong>92.3%</strong></li>
+          <li><span class="t-en">Tests</span><span class="t-zh" lang="zh-Hans">测试</span><strong>85</strong></li>
+        </ol>
         <p class="not-prod">
           <span class="t-en">Personal demo. Fictional samples. Not production. Not commercial.</span>
           <span class="t-zh" lang="zh-Hans">个人演示。虚构样例。非生产。非商业。</span>
@@ -572,7 +617,7 @@
           </li>
           <li>
             <div>
-              <h3><span class="t-en">Sixteen years in bank technology</span><span class="t-zh" lang="zh-Hans">银行科技十六年</span></h3>
+              <h3><span class="t-en">Over a decade in bank technology</span><span class="t-zh" lang="zh-Hans">银行科技十余年</span></h3>
               <p class="t-en">At a major Chinese state-owned bank. The employer is unnamed on this public page.</p>
               <p class="t-zh" lang="zh-Hans">在某国有大行。这个公开页面不写雇主的名字。</p>
             </div>

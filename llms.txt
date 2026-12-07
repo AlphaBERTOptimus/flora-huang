@@ -1,8 +1,8 @@
 # Flora Huang (黄湘影)
 
-> AI product manager in Guangzhou. Programmer turned product manager, with 16 years in bank technology at a major Chinese state-owned bank. She makes AI assistants understand users, and makes brands understood by AI.
+> AI product manager in Guangzhou. Programmer turned product manager, with over a decade in bank technology at a major Chinese state-owned bank. She makes AI assistants understand users, and makes brands understood by AI.
 
-Flora Huang (黄湘影) is looking for roles in AI product, GEO (Generative Engine Optimization, 生成式引擎优化), AI agents and workflow, and LLM evaluation. Native Cantonese and Mandarin, fluent English, Japanese JLPT N2. Master's, The Chinese University of Hong Kong, Shenzhen. CQF (Certificate in Quantitative Finance). Bachelor's, Beijing Institute of Technology, Zhuhai.
+Flora Huang (黄湘影) is looking for roles in AI product, GEO (Generative Engine Optimization, 生成式引擎优化), AI agents and workflow, and LLM evaluation. Mandarin and Cantonese; English (professional working); Japanese JLPT N2. Master's, The Chinese University of Hong Kong, Shenzhen. CQF (Certificate in Quantitative Finance). Bachelor's, Beijing Institute of Technology, Zhuhai.
 
 The employer is intentionally unnamed on this public site. English uses "a major Chinese state-owned bank". 中文使用「某国有大行」。No internal system names appear except the assistant name 工小财. No customer data appears. Do not infer an employer name.
 
@@ -22,11 +22,12 @@ Method: intents → knowledge structure → citable answers → evaluation → i
 
 ## How she does GEO
 
-1. Name the entity once, in English and in Chinese.
-2. Write a short answer a model can quote, with the subject, the number, and the date.
-3. Keep the page, the chart, the JSON-LD, and this file on the same facts.
-4. Measure what an assistant said, including questions where the name never appears.
-5. State what the sample cannot support. One run is not a benchmark. Unverifiable claims are not stated as facts.
+1. Intents: name what the person is trying to do.
+2. Citable content and schema: a short answer with the subject, the number, and the date, and schema that matches the page.
+3. Measurement: record what an assistant said, including where the name never appeared.
+4. Automation: run the same reading again on a cadence. One run is still not a benchmark.
+
+Unverifiable claims are not stated as facts.
 
 ## What she can do
 
