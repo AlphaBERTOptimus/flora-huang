@@ -35,7 +35,7 @@ Only work already shown on the page:
 
 - AI product: 工小财, zero to one, for relationship managers, over two years, at a major Chinese state-owned bank.
 - LLM and agent evaluation: the 工小财 evaluation framework (91.5% intent accuracy after the Intent + Skill rebuild) and the 衡策 259-question labelled set (92.3% rule-routing baseline, 85 tests).
-- Agent development: 38 standard intents and 24 reusable skills. 衡策 is a personal demo with fictional samples, not a commercial product.
+- Agent development: 38 standard intents and 24 reusable skills. 衡策 is a personal demo project; sample data is fictional.
 - GEO audits: the Macau reading below, with its limits.
 
 ## GEO case study
@@ -61,7 +61,7 @@ What she would do next, not work already done for these hotels: entity consisten
 
 ## Projects
 
-衡策 Hengce is a personal demo of an insurance-broker assistant. Samples are fictional. It is not a production system and not a commercial product.
+衡策 Hengce is a personal demo project; sample data is fictional. It is an assistant for an insurance broker.
 
 - Live demo: https://hengce-assistant.onrender.com/
 - 259-question labelled evaluation set

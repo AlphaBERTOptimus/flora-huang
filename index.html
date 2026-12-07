@@ -60,6 +60,11 @@
         "name": "Flora Huang",
         "alternateName": ["黄湘影", "Flora Huang"],
         "jobTitle": "AI Product Manager",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "images/portrait.jpg",
+          "caption": "Flora Huang (黄湘影)"
+        },
         "description": "AI product manager in Guangzhou. Programmer turned product manager, with over a decade in bank technology at a major Chinese state-owned bank. She works on AI assistants, agent workflows, LLM evaluation, and generative engine optimization.",
         "email": "mailto:xiangyinghuang393@gmail.com",
         "address": {
@@ -252,12 +257,14 @@
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="aurora" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div>
         <figure class="portrait">
-          <!-- Headshot slot: replace images/portrait.svg with a photo and point this src at it. Do not use a generated face. -->
-          <img src="images/portrait.svg" width="112" height="112" alt="FH monogram for Flora Huang. Replace this file with a professional headshot.">
-          <figcaption><span class="t-en">Headshot slot. The mark is a monogram until a photo is added.</span><span class="t-zh" lang="zh-Hans">头像位置。在放入照片之前，这里是字母缩写。</span></figcaption>
+          <picture>
+            <source type="image/avif" srcset="images/portrait.avif 600w, images/portrait@2x.avif 1200w" sizes="(min-width: 900px) 280px, 70vw">
+            <source type="image/webp" srcset="images/portrait.webp 600w, images/portrait@2x.webp 1200w" sizes="(min-width: 900px) 280px, 70vw">
+            <img src="images/portrait.jpg" width="600" height="800" alt="Flora Huang (黄湘影)">
+          </picture>
         </figure>
+        <div class="hero-copy">
         <p class="role"><span class="t-en">AI product manager in Guangzhou</span><span class="t-zh" lang="zh-Hans">广州的 AI 产品经理</span></p>
         <h1 id="person-name">
           <span lang="en">Flora Huang</span>
@@ -439,8 +446,8 @@
           </li>
           <li>
             <h3><span class="t-en">Agent development</span><span class="t-zh" lang="zh-Hans">智能体开发</span></h3>
-            <p class="t-en">Intents and reusable skills, then the workflow around the model. 工小财 shipped 38 intents and 24 skills. 衡策 is a personal demo of an insurance-broker assistant. The samples are fictional. It is not a commercial product.</p>
-            <p class="t-zh" lang="zh-Hans">先有意图和可复用技能，再有模型周围的工作流。工小财有 38 个意图和 24 个技能。衡策是保险经纪人助手的个人演示，样例虚构，不是商业产品。</p>
+            <p class="t-en">Intents and reusable skills, then the workflow around the model. 工小财 shipped 38 intents and 24 skills. 衡策 is a personal demo project; sample data is fictional.</p>
+            <p class="t-zh" lang="zh-Hans">先有意图和可复用技能，再有模型周围的工作流。工小财有 38 个意图和 24 个技能。衡策是个人演示项目，样例数据为虚构。</p>
           </li>
           <li>
             <h3><span class="t-en">GEO audits</span><span class="t-zh" lang="zh-Hans">GEO 审计</span></h3>
@@ -521,8 +528,8 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <h2 id="projects-title"><span class="t-en">衡策 Hengce, a personal demo</span><span class="t-zh" lang="zh-Hans">衡策 Hengce，个人演示</span></h2>
-        <p class="answer t-en">衡策 is a personal demo of an assistant for an insurance broker. The samples are fictional. It is not a production system and not a commercial product. It has a 259-question labelled evaluation set, a 92.3% rule-routing baseline on that set, and 85 tests.</p>
-        <p class="answer t-zh" lang="zh-Hans">衡策是面向保险经纪人的助手的个人演示。样例是虚构的。它不是生产系统，也不是商业产品。它有 259 道已标注评测题，该题集上的规则路由基线是 92.3%，另有 85 项测试。</p>
+        <p class="answer t-en">衡策 is a personal demo project; sample data is fictional. It is an assistant for an insurance broker, with a 259-question labelled evaluation set, a 92.3% rule-routing baseline on that set, and 85 tests.</p>
+        <p class="answer t-zh" lang="zh-Hans">衡策是个人演示项目，样例数据为虚构。它是面向保险经纪人的助手，有 259 道已标注评测题，该题集上的规则路由基线是 92.3%，另有 85 项测试。</p>
         <ul class="metrics">
           <li>
             <span class="num" data-count="259">259</span>
@@ -542,7 +549,7 @@
         </ul>
         <figure class="shot">
           <img src="images/hengce-demo.png" width="1280" height="800" alt="Screenshot of the public 衡策 Hengce demo. The dialogue on screen is a fictional sample.">
-          <figcaption><span class="t-en">The public demo. The dialogue is a fictional sample. Not a commercial product.</span><span class="t-zh" lang="zh-Hans">公开演示。对话是虚构样例。不是商业产品。</span></figcaption>
+          <figcaption><span class="t-en">Personal demo project; sample data is fictional.</span><span class="t-zh" lang="zh-Hans">个人演示项目，样例数据为虚构。</span></figcaption>
         </figure>
         <ol class="flow">
           <li><span class="t-en">Labelled set</span><span class="t-zh" lang="zh-Hans">已标注题集</span><strong>259</strong></li>
@@ -550,8 +557,8 @@
           <li><span class="t-en">Tests</span><span class="t-zh" lang="zh-Hans">测试</span><strong>85</strong></li>
         </ol>
         <p class="not-prod">
-          <span class="t-en">Personal demo. Fictional samples. Not production. Not commercial.</span>
-          <span class="t-zh" lang="zh-Hans">个人演示。虚构样例。非生产。非商业。</span>
+          <span class="t-en">Personal demo project; sample data is fictional.</span>
+          <span class="t-zh" lang="zh-Hans">个人演示项目，样例数据为虚构。</span>
         </p>
         <p><a class="url" href="https://hengce-assistant.onrender.com/">https://hengce-assistant.onrender.com/</a></p>
       </div>

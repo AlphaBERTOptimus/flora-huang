@@ -18,7 +18,7 @@ Serve the folder over HTTP. Opening `index.html` as a `file://` URL will not loa
 
 The language toggle stores `en` or `zh` in `localStorage` under `flora-lang`. The theme toggle stores `light` or `dark` under `flora-theme`. With no saved choice, the page opens dark.
 
-The portrait is a monogram at `images/portrait.svg`. To use a headshot, add the image file and point the `img` in the hero at it. Do not substitute a generated face.
+The portrait is `images/portrait.jpg`, with WebP and AVIF alongside it. The hero `picture` element chooses the format.
 
 Wording held back for confirmation: bank technology is "over a decade", not a specific year count. Languages are "Mandarin and Cantonese; English (professional working); Japanese JLPT N2."
 
