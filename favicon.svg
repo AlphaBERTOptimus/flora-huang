@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Flora Huang">
+  <rect width="32" height="32" rx="3" fill="#1a4334"/>
+  <rect x="1.4" y="1.4" width="29.2" height="29.2" rx="2" fill="none" stroke="#f3efe4" stroke-width="1"/>
+  <text x="16" y="21.5" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="13" fill="#f3efe4">FH</text>
+</svg>

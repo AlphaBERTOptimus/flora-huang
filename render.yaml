@@ -1,0 +1,26 @@
+# Plain static site. Publish directory is the repository root.
+# There is no build step. `true` is a no-op build command so the field is a
+# non-empty string, which Render requires for non-Docker services.
+services:
+  - type: web
+    name: flora-huang-portfolio
+    runtime: static
+    buildCommand: "true"
+    staticPublishPath: .
+    autoDeployTrigger: commit
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+    headers:
+      - path: "/*"
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: "/*"
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: "/*"
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: "/*"
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"

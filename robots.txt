@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# After the site has a public URL, uncomment the next line and replace the host.
+# Sitemap: https://YOUR_SITE.onrender.com/sitemap.xml
