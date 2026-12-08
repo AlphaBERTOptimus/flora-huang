@@ -52,6 +52,8 @@ Static sites are served from Render’s CDN. They do not run a server. This repo
 
 Do not add a catch-all rewrite to `index.html`. This is one page, and a rewrite of `/*` would swallow the stylesheet, the script, and `llms.txt`.
 
+Unknown paths are served from `404.html` with status 404. That file links styles and the icon from the site root (`/styles.css`, `/favicon.svg`) so they still load when the browser address is not `/`.
+
 `render.yaml` in the repo root describes the same static site (`runtime: static`, `staticPublishPath: .`, build command `true`, `SKIP_INSTALL_DEPS`, and a few response headers). Creating a Blueprint from that file is the other way to stand the site up. Blueprint sync reads the file from the Git remote, so commit and push before syncing.
 
 ### After the first deploy
@@ -70,6 +72,7 @@ The page already includes semantic headings, a Person / FAQPage JSON-LD graph, O
 | File | Role |
 | --- | --- |
 | `index.html` | The page, both languages, and structured data |
+| `404.html` | Bilingual not-found page for unknown paths. Not listed in the sitemap. |
 | `styles.css` | Layout |
 | `main.js` | Language and theme toggles |
 | `llms.txt` | Short summary for language models |

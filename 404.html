@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Flora Huang</title>
+  <meta name="robots" content="noindex">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#070b10">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/instrument-sans-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        document.documentElement.classList.add("js");
+        var theme = localStorage.getItem("flora-theme");
+        if (theme !== "light" && theme !== "dark") theme = "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        if (localStorage.getItem("flora-lang") === "zh") {
+          document.documentElement.lang = "zh-Hans";
+        }
+      } catch (err) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="t-en">Skip to content</span><span class="t-zh" lang="zh-Hans">跳到正文</span></a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/"><span lang="en">Flora Huang</span><span lang="zh-Hans">黄湘影</span></a>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-en" lang="en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-zh" lang="zh-Hans" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+          <span class="when-light"><span class="t-en">Dark</span><span class="t-zh" lang="zh-Hans">深色</span></span>
+          <span class="when-dark"><span class="t-en">Light</span><span class="t-zh" lang="zh-Hans">浅色</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="aurora" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="role">404</p>
+        <h1>
+          <span class="t-en">Page not found</span>
+          <span class="t-zh" lang="zh-Hans">找不到页面</span>
+        </h1>
+        <p class="lede t-en">This address is not on the site.</p>
+        <p class="lede t-zh" lang="zh-Hans">这个地址不在站点上。</p>
+        <ul class="contact">
+          <li><a class="cta" href="/"><span class="t-en">Back to the homepage</span><span class="t-zh" lang="zh-Hans">回到首页</span></a></li>
+        </ul>
+      </div>
+    </header>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name"><span lang="en">Flora Huang</span> <span lang="zh-Hans">黄湘影</span></p>
+      <p><a href="/"><span class="t-en">Homepage</span><span class="t-zh" lang="zh-Hans">首页</span></a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      "use strict";
+      var lang = document.documentElement.lang === "zh-Hans" ? "zh" : "en";
+      var UI = {
+        en: {
+          language: "Language",
+          themeDark: "Switch to dark theme",
+          themeLight: "Switch to light theme",
+          title: "Page not found — Flora Huang"
+        },
+        zh: {
+          language: "语言",
+          themeDark: "切换到深色",
+          themeLight: "切换到浅色",
+          title: "找不到页面 — 黄湘影"
+        }
+      };
+
+      function syncThemeLabel() {
+        var button = document.getElementById("theme-toggle");
+        if (!button) return;
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        button.setAttribute("aria-pressed", dark ? "true" : "false");
+        button.setAttribute("aria-label", dark ? UI[lang].themeLight : UI[lang].themeDark);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#070b10" : "#e7eef0");
+      }
+
+      function applyLang(next) {
+        lang = next === "zh" ? "zh" : "en";
+        document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+        document.title = UI[lang].title;
+        var enBtn = document.getElementById("lang-en");
+        var zhBtn = document.getElementById("lang-zh");
+        if (enBtn) enBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        if (zhBtn) zhBtn.setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+        var switcher = document.querySelector(".lang-switch");
+        if (switcher) switcher.setAttribute("aria-label", UI[lang].language);
+        try { localStorage.setItem("flora-lang", lang); } catch (err) {}
+        syncThemeLabel();
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+        try { localStorage.setItem("flora-theme", theme); } catch (err) {}
+        syncThemeLabel();
+      }
+
+      document.getElementById("lang-en").addEventListener("click", function () { applyLang("en"); });
+      document.getElementById("lang-zh").addEventListener("click", function () { applyLang("zh"); });
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        applyTheme(dark ? "light" : "dark");
+      });
+      applyLang(lang);
+      syncThemeLabel();
+    })();
+  </script>
+</body>
+</html>
