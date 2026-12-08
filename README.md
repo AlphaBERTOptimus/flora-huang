@@ -2,7 +2,7 @@
 
 Bilingual personal site for Flora Huang, AI product manager in Guangzhou. English first, with a 简体中文 toggle. The page is plain HTML, CSS, and a small script. There is no build step and no backend, so it can be deployed as a [Render static site](https://render.com/docs/static-sites) with the publish directory set to the repository root.
 
-The employer is unnamed on purpose. English copy says “a major Chinese state-owned bank”. Chinese copy says 「某国有大行」. Do not add an employer name, internal system names (other than 工小财), customer data, or figures that are not in the source files.
+The employer is unnamed on purpose. English copy says “a major Chinese state-owned bank”. Chinese copy says 「某国有大行」. Do not add an employer name, internal system names, a product brand for the wealth assistant, customer data, or figures that are not in the source files.
 
 ## Preview locally
 
