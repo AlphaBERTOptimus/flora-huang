@@ -14,7 +14,7 @@ python3 -m http.server 47321 --bind 127.0.0.1
 
 Open http://127.0.0.1:47321/
 
-Serve the folder over HTTP. Opening `index.html` as a `file://` URL will not load `data/geo_audit.json`, and the case-study charts will show an error instead of the table.
+The page is static HTML, CSS, and one script. Opening `index.html` directly also works.
 
 The language toggle stores `en` or `zh` in `localStorage` under `flora-lang`. The theme toggle stores `light` or `dark` under `flora-theme`. With no saved choice, the page opens dark.
 
@@ -34,30 +34,6 @@ Ideas only. No template or skill source was copied into the page.
 - [once-ui-system/magic-portfolio](https://github.com/once-ui-system/magic-portfolio) (CC BY-NC 4.0): case-study-led portfolios. No code was taken from it.
 - Instrument Sans and Instrument Serif, SIL Open Font License 1.1. The license is in `fonts/OFL.txt`.
 
-## Update the Macau GEO audit
-
-The share-of-voice chart, the table, and the Wynn headline figures are rendered from [`data/geo_audit.json`](data/geo_audit.json). Edit that file and reload.
-
-`"is_example"` is `false`. The page does not show an example-data banner. Keep it `false` for this reading.
-
-The opening paragraphs in `index.html`, the FAQ, and `llms.txt` repeat the same figures so the page still reads without JavaScript. If you change a number in the JSON, change those sentences too.
-
-### Fields
-
-| Field | Meaning |
-| --- | --- |
-| `is_example` | `false` for this audit. |
-| `study` | Date, assistant (`ChatGPT`), `session: "logged_out"`, `runs: 1`. |
-| `methodology` | 12 questions asked, 10 generic questions in the scores, engines not tested. |
-| `headline` | Wynn on the 10 generic questions: mention rate, the English and Chinese split, top-pick rate, average position. Rates are 0–100. `2.25` is the mean rank (1 means first). |
-| `share_of_voice[]` | `mentions` out of `of` (10). `subject: true` marks Wynn, the group this note is about. |
-| `gap` | The English family, spa, and shopping gap, in `en` and `zh`. |
-| `fact_checks[]` | Optional. The page shows a claim only when its `status` is `verified`, `accurate`, `correct`, or `supported`. Items marked `unverifiable` are not shown as facts. |
-
-The methodology and limitations in `index.html` are part of the page, not only the JSON.
-
-After the site has a public URL, you can also put that absolute URL in the Dataset `contentUrl` inside the JSON-LD block in `index.html`.
-
 ## Deploy on Render
 
 Publish directory: the repository root (`.` ).
@@ -74,7 +50,7 @@ Static sites are served from Render’s CDN. They do not run a server. This repo
 5. Add an environment variable: `SKIP_INSTALL_DEPS` = `true`.
 6. Deploy.
 
-Do not add a catch-all rewrite to `index.html`. This is one page, and a rewrite of `/*` would swallow `data/geo_audit.json`, the stylesheet, and `llms.txt`.
+Do not add a catch-all rewrite to `index.html`. This is one page, and a rewrite of `/*` would swallow the stylesheet, the script, and `llms.txt`.
 
 `render.yaml` in the repo root describes the same static site (`runtime: static`, `staticPublishPath: .`, build command `true`, `SKIP_INSTALL_DEPS`, and a few response headers). Creating a Blueprint from that file is the other way to stand the site up. Blueprint sync reads the file from the Git remote, so commit and push before syncing.
 
@@ -87,7 +63,7 @@ Replace the host in these two places, or crawlers will not see a real sitemap:
 
 Canonical, Open Graph, sitemap, robots, and JSON-LD already use `https://flora-huang.onrender.com/`.
 
-The page already includes semantic headings, a Person / Article / Dataset / FAQPage JSON-LD graph, Open Graph tags, `llms.txt`, `robots.txt`, and `sitemap.xml`.
+The page already includes semantic headings, a Person / FAQPage JSON-LD graph, Open Graph tags, `llms.txt`, `robots.txt`, and `sitemap.xml`.
 
 ## Files
 
@@ -95,8 +71,7 @@ The page already includes semantic headings, a Person / Article / Dataset / FAQP
 | --- | --- |
 | `index.html` | The page, both languages, and structured data |
 | `styles.css` | Layout |
-| `main.js` | Language toggle and the audit renderer |
-| `data/geo_audit.json` | GEO case-study numbers |
+| `main.js` | Language and theme toggles |
 | `llms.txt` | Short summary for language models |
 | `robots.txt` | Crawler rules |
 | `sitemap.xml` | Sitemap (set the real URL before relying on it) |
