@@ -4,7 +4,7 @@
 
 Flora Huang (黄湘影) is looking for roles in AI product, GEO (Generative Engine Optimization, 生成式引擎优化), AI agents and workflow, and LLM evaluation. Mandarin and Cantonese; English (professional working); Japanese JLPT N2. Master's, The Chinese University of Hong Kong, Shenzhen. CQF (Certificate in Quantitative Finance). Bachelor's, Beijing Institute of Technology, Zhuhai.
 
-The employer is intentionally unnamed on this public site. English uses "a major Chinese state-owned bank". 中文使用「某国有大行」。No internal system names appear except the assistant name 工小财. No customer data appears. Do not infer an employer name.
+The employer is intentionally unnamed on this public site. English uses "a major Chinese state-owned bank". 中文使用「某国有大行」。No internal system names appear. The wealth assistant has no product brand name on this site. No customer data appears. Do not infer an employer name.
 
 ## Contact
 
@@ -14,7 +14,7 @@ The employer is intentionally unnamed on this public site. English uses "a major
 
 ## Flagship
 
-工小财 is an AI wealth assistant for relationship managers. Flora led it from zero to one over two years at a major Chinese state-owned bank (某国有大行). About 50,000 users. More than 30 million calls. 38 standard intents. 24 reusable skills. An evaluation framework. After a rebuild on an Intent + Skill architecture, intent accuracy reached 91.5%.
+The flagship work is an AI wealth assistant for relationship managers. Flora led it from zero to one over two years at a major Chinese state-owned bank (某国有大行). About 50,000 users. More than 30 million calls. 38 standard intents. 24 reusable skills. An evaluation framework. After a rebuild on an Intent + Skill architecture, intent accuracy reached 91.5%.
 
 She also led work so the assistant was correctly recommended and cited inside the bank's customer-facing large language model. That was GEO-like work on an internal generative engine. It was not public-web SEO.
 
@@ -33,8 +33,8 @@ Unverifiable claims are not stated as facts.
 
 Only work already shown on the page:
 
-- AI product: 工小财, zero to one, for relationship managers, over two years, at a major Chinese state-owned bank.
-- LLM and agent evaluation: the 工小财 evaluation framework (91.5% intent accuracy after the Intent + Skill rebuild) and the 衡策 259-question labelled set (92.3% rule-routing baseline, 85 tests).
+- AI product: an AI wealth assistant, zero to one, for relationship managers, over two years, at a major Chinese state-owned bank.
+- LLM and agent evaluation: the AI wealth assistant's evaluation framework (91.5% intent accuracy after the Intent + Skill rebuild) and the 衡策 259-question labelled set (92.3% rule-routing baseline, 85 tests).
 - Agent development: 38 standard intents and 24 reusable skills. 衡策 is a personal demo project; sample data is fictional.
 - GEO audits: the Macau reading below, with its limits.
 
@@ -86,11 +86,11 @@ SEO earns a ranked link on a search results page. GEO earns an accurate mention 
 
 GEO 和 SEO 有什么不同？SEO 争取的是搜索结果页上的排名和链接。GEO 争取的是生成式回答里的准确提及或引用，读者可能根本看不到一列链接。工作转向短而有来源的答案、一致的名称，以及对模型原文的评测。私有助手内部的引用也属于这类工作，它不是公开网页上的 SEO。
 
-### Was the 工小财 citation work public SEO?
+### Was the AI wealth assistant citation work public SEO?
 
-No. Getting 工小财 recommended and cited happened inside the customer-facing large language model of a major Chinese state-owned bank. That model is an internal generative engine.
+No. Getting the AI wealth assistant recommended and cited happened inside the customer-facing large language model of a major Chinese state-owned bank. That model is an internal generative engine.
 
-工小财的引用工作是公开 SEO 吗？不是。让工小财被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。
+AI 财富助手的引用工作是公开 SEO 吗？不是。让这套 AI 财富助手被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。
 
 ### Is this Macau reading a benchmark?
 
