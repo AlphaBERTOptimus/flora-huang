@@ -36,28 +36,7 @@ Only work already shown on the page:
 - AI product: an AI wealth assistant, zero to one, for relationship managers, over two years, at a major Chinese state-owned bank.
 - LLM and agent evaluation: the AI wealth assistant's evaluation framework (91.5% intent accuracy after the Intent + Skill rebuild) and the 衡策 259-question labelled set (92.3% rule-routing baseline, 85 tests).
 - Agent development: 38 standard intents and 24 reusable skills. 衡策 is a personal demo project; sample data is fictional.
-- GEO audits: the Macau reading below, with its limits.
-
-## GEO case study
-
-Title: Macau luxury hotels — AI visibility baseline (December 2026).
-中文标题：澳门奢华酒店 — AI 可见度基线（2026年12月）。
-
-Independent outside-in observation. Not affiliated with or endorsed by Wynn or any company named. Not a comment on the hotels themselves.
-
-Method: ChatGPT only, logged out, one run on 2026-12-07. Twelve traveller questions. The scores use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. This is a personal demo sample, not a benchmark. Answers can change if the question is asked again. `data/geo_audit.json` has `"is_example": false`.
-
-Wynn, on the ten generic questions: mention rate 50% (English 40%, Chinese 60%), top-pick rate 10%, average position 2.25.
-
-Share of voice on those ten answers: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10.
-
-Key gap: the English family, spa, and shopping questions never mention Wynn.
-
-Do not cite fact-check items marked unverifiable. This file does not state any such item as a fact.
-
-What she would do next, not work already done for these hotels: entity consistency, short citable answers (including English family, spa, and shopping), schema markup, and a monitoring cadence.
-
-- [Audit data](data/geo_audit.json): the reading above
+- GEO audits: an outside-in reading of what an assistant says, with the limits of that reading written beside it. One run is a sample, not a benchmark.
 
 ## Projects
 
@@ -92,11 +71,11 @@ No. Getting the AI wealth assistant recommended and cited happened inside the cu
 
 AI 财富助手的引用工作是公开 SEO 吗？不是。让这套 AI 财富助手被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。
 
-### Is this Macau reading a benchmark?
+### How does Flora Huang do GEO?
 
-No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample. The figures are what that session said, read from outside, and they are not affiliated with Wynn or any company named.
+She names the entity once in each language, writes a short answer a model can quote, keeps the page and the structured data on the same facts, measures what an assistant actually said, and states what the sample cannot support. One run is a sample, not a benchmark.
 
-这篇澳门观察是基准测试吗？不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本。数字是那一次会话说了什么，从外部记录，与永利或文中任何公司没有关联。
+黄湘影怎么做 GEO？她把实体名称在中英文里各定一次，写成模型可以引用的短答案，让页面和结构化数据说同一件事，度量助手实际说了什么，并写明样本不能支持什么。一次运行是样本，不是基准测试。
 
 ## Language
 
@@ -105,4 +84,3 @@ The site is English first, with a 简体中文 toggle. Both languages are in the
 ## Optional
 
 - [Portfolio](index.html): full page
-- [Audit data](data/geo_audit.json): Macau hotel AI-visibility reading, 7 December 2026

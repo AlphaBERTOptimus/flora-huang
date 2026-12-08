@@ -99,37 +99,6 @@
         ]
       },
       {
-        "@type": "Article",
-        "@id": "https://flora-huang.onrender.com/#geo",
-        "url": "https://flora-huang.onrender.com/#geo",
-        "headline": "Macau luxury hotels — AI visibility baseline (December 2026)",
-        "alternativeHeadline": "澳门奢华酒店 — AI 可见度基线（2026年12月）",
-        "author": { "@id": "https://flora-huang.onrender.com/#flora" },
-        "datePublished": "2026-12-07",
-        "dateModified": "2026-12-07",
-        "inLanguage": ["en", "zh-Hans"],
-        "description": "Independent outside-in observation on 7 December 2026. One logged-out ChatGPT run. Twelve traveller questions; scores use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. A personal demo sample, not a benchmark, and not affiliated with or endorsed by Wynn or any company named. On the ten generic questions, Wynn's mention rate was 50% (English 40%, Chinese 60%), top-pick rate 10%, average position 2.25. Share of voice: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10. The English family, spa, and shopping questions did not mention Wynn."
-      },
-      {
-        "@type": "Dataset",
-        "@id": "https://flora-huang.onrender.com/#macau-geo-dataset",
-        "url": "https://flora-huang.onrender.com/#geo",
-        "name": "Macau luxury hotels — AI visibility baseline (December 2026)",
-        "creator": { "@id": "https://flora-huang.onrender.com/#flora" },
-        "description": "One logged-out ChatGPT run on 7 December 2026. Scores use 10 generic traveller questions out of 12. Personal demo sample, not a benchmark. Not affiliated with or endorsed by any company named.",
-        "temporalCoverage": "2026-12-07",
-        "datePublished": "2026-12-07",
-        "dateModified": "2026-12-07",
-        "inLanguage": ["en", "zh-Hans"],
-        "isAccessibleForFree": true,
-        "variableMeasured": ["mention rate", "top-pick rate", "average position", "share of voice"],
-        "distribution": {
-          "@type": "DataDownload",
-          "encodingFormat": "application/json",
-          "contentUrl": "https://flora-huang.onrender.com/data/geo_audit.json"
-        }
-      },
-      {
         "@type": "FAQPage",
         "@id": "https://flora-huang.onrender.com/#faq",
         "url": "https://flora-huang.onrender.com/#faq",
@@ -177,7 +146,7 @@
             "name": "How does Flora Huang do GEO?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "She names the entity once in each language, writes a short answer a model can quote, keeps the page and the data file on the same facts, measures what an assistant actually said, and states what the sample cannot support. The Macau reading is one logged-out ChatGPT run on 7 December 2026, not a benchmark."
+              "text": "She names the entity once in each language, writes a short answer a model can quote, keeps the page and the structured data on the same facts, measures what an assistant actually said, and states what the sample cannot support. One run is a sample, not a benchmark."
             }
           },
           {
@@ -186,7 +155,7 @@
             "name": "黄湘影怎么做 GEO？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "她把实体名称在中英文里各定一次，写成模型可以引用的短答案，让页面和数据文件说同一件事，度量助手实际说了什么，并写明样本不能支持什么。澳门这次观察是 2026年12月7日、未登录的一次 ChatGPT，不是基准测试。"
+              "text": "她把实体名称在中英文里各定一次，写成模型可以引用的短答案，让页面和结构化数据说同一件事，度量助手实际说了什么，并写明样本不能支持什么。一次运行是样本，不是基准测试。"
             }
           },
           {
@@ -206,24 +175,6 @@
               "@type": "Answer",
               "text": "不是。让这套 AI 财富助手被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。"
             }
-          },
-          {
-            "@type": "Question",
-            "inLanguage": "en",
-            "name": "Is the Macau hotel reading a benchmark?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample, not affiliated with Wynn or any company named."
-            }
-          },
-          {
-            "@type": "Question",
-            "inLanguage": "zh-Hans",
-            "name": "这篇澳门观察是基准测试吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本，与永利或文中任何公司没有关联。"
-            }
           }
         ]
       }
@@ -238,7 +189,7 @@
       <a class="brand" href="#top"><span lang="en">Flora Huang</span><span lang="zh-Hans">黄湘影</span></a>
       <div class="controls">
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" id="lang-en" lang="en" aria-pressed="true">EN</button>
           <button type="button" id="lang-zh" lang="zh-Hans" aria-pressed="false">中文</button>
         </div>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
@@ -248,10 +199,9 @@
       </div>
       <nav id="site-nav" aria-label="Sections">
         <ul class="nav-links">
-          <li><a class="nav-hengce" href="https://hengce-assistant.onrender.com/" target="_blank" rel="noopener">衡策 Hengce</a></li>
+          <li><a class="nav-hengce" href="https://hengce-assistant.onrender.com/" target="_blank" rel="noopener"><span lang="zh-Hans">衡策</span> <span lang="en">Hengce</span></a></li>
           <li><a href="#flagship"><span class="t-en">Flagship</span><span class="t-zh" lang="zh-Hans">代表案例</span></a></li>
           <li><a href="#method"><span class="t-en">Method</span><span class="t-zh" lang="zh-Hans">方法</span></a></li>
-          <li><a href="#geo"><span class="t-en">GEO study</span><span class="t-zh" lang="zh-Hans">GEO 研究</span></a></li>
           <li><a href="#projects"><span class="t-en">Projects</span><span class="t-zh" lang="zh-Hans">项目</span></a></li>
           <li><a href="#skills"><span class="t-en">Skills</span><span class="t-zh" lang="zh-Hans">技能</span></a></li>
           <li><a href="#faq"><span class="t-en">FAQ</span><span class="t-zh" lang="zh-Hans">问答</span></a></li>
@@ -269,7 +219,7 @@
           <picture>
             <source type="image/avif" srcset="images/portrait.avif 600w, images/portrait@2x.avif 1200w" sizes="(min-width: 900px) 280px, 70vw">
             <source type="image/webp" srcset="images/portrait.webp 600w, images/portrait@2x.webp 1200w" sizes="(min-width: 900px) 280px, 70vw">
-            <img src="images/portrait.jpg" width="600" height="800" alt="Flora Huang (黄湘影)">
+            <img id="portrait" src="images/portrait.jpg" width="600" height="800" lang="en" alt="Flora Huang">
           </picture>
         </figure>
         <div class="hero-copy">
@@ -450,94 +400,27 @@
           </li>
           <li>
             <h3><span class="t-en">LLM and agent evaluation</span><span class="t-zh" lang="zh-Hans">大模型与智能体评测</span></h3>
-            <p class="t-en">A fixed set, labels, and a score you can compare. The AI wealth assistant's evaluation framework produced the 91.5% intent accuracy. 衡策 has a 259-question labelled set and an 92.3% rule-routing baseline, plus 85 tests.</p>
+            <p class="t-en">A fixed set, labels, and a score you can compare. The AI wealth assistant's evaluation framework produced the 91.5% intent accuracy. <span lang="zh-Hans">衡策</span> has a 259-question labelled set and a 92.3% rule-routing baseline, plus 85 tests.</p>
             <p class="t-zh" lang="zh-Hans">固定题集、标注，以及可以比较的分数。AI 财富助手的评测框架量出 91.5% 的意图准确率。衡策有 259 道已标注题、92.3% 的规则路由基线，以及 85 项测试。</p>
           </li>
           <li>
             <h3><span class="t-en">Agent development</span><span class="t-zh" lang="zh-Hans">智能体开发</span></h3>
-            <p class="t-en">Intents and reusable skills, then the workflow around the model. The AI wealth assistant shipped 38 intents and 24 skills. 衡策 is a personal demo project; sample data is fictional.</p>
+            <p class="t-en">Intents and reusable skills, then the workflow around the model. The AI wealth assistant shipped 38 intents and 24 skills. <span lang="zh-Hans">衡策</span> is a personal demo project; sample data is fictional.</p>
             <p class="t-zh" lang="zh-Hans">先有意图和可复用技能，再有模型周围的工作流。AI 财富助手有 38 个意图和 24 个技能。衡策是个人演示项目，样例数据为虚构。</p>
           </li>
           <li>
             <h3><span class="t-en">GEO audits</span><span class="t-zh" lang="zh-Hans">GEO 审计</span></h3>
-            <p class="t-en">An outside-in reading of what an assistant says, with the limits written on the page. The Macau hotel note is that kind of sample: one logged-out ChatGPT run, not a benchmark, and not affiliated with any company named.</p>
-            <p class="t-zh" lang="zh-Hans">从外部读助手说了什么，并把局限写在页面上。澳门酒店这篇就是这种样本：未登录的一次 ChatGPT，不是基准，也与文中任何公司没有关联。</p>
+            <p class="t-en">An outside-in reading of what an assistant says, with the limits of that reading written beside it. One run is a sample, not a benchmark.</p>
+            <p class="t-zh" lang="zh-Hans">从外部读助手说了什么，并把这次阅读的局限写在旁边。一次运行是样本，不是基准。</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <article class="section" id="geo" aria-labelledby="geo-title">
-      <div class="wrap">
-        <h2 id="geo-title">
-          <span class="t-en">Macau luxury hotels — AI visibility baseline (December 2026)</span>
-          <span class="t-zh" lang="zh-Hans">澳门奢华酒店 — AI 可见度基线（2026年12月）</span>
-        </h2>
-        <p class="answer t-en">On 7 December 2026, one logged-out ChatGPT run, Wynn's mention rate on ten generic traveller questions was 50% (English 40%, Chinese 60%). The top-pick rate was 10%. When Wynn was named, the average position was 2.25. This is an outside-in observation, not a comment on the hotels, and it is not affiliated with Wynn or any company named.</p>
-        <p class="answer t-zh" lang="zh-Hans">2026年12月7日，未登录的一次 ChatGPT。在 10 道通用旅客问题里，永利的提及率是 50%（英文 40%，中文 60%），首选率是 10%，被提到时的平均位次是 2.25。这是外部观察，不是对酒店的评价，也与永利或任何被点名的公司没有关联。</p>
-        <p class="t-en">Share of voice on those ten answers: Galaxy 10/10, Sands 8/10, Melco 8/10, Wynn 5/10, SJM 4/10, MGM 0/10. The English questions on family travel, a spa, and shopping never mention Wynn.</p>
-        <p class="t-zh" lang="zh-Hans">这 10 条回答的声量：银河 10/10，金沙 8/10，新濠 8/10，永利 5/10，澳娱综合（SJM）4/10，美高梅 0/10。英文里关于家庭出行、水疗和购物的问题，都没有提到永利。</p>
-        <aside class="disclaimer">
-          <p class="t-en"><strong>Disclaimer.</strong> Independent personal study. Not affiliated with or endorsed by Wynn or any company named. A personal demo sample, not a benchmark.</p>
-          <p class="t-zh" lang="zh-Hans"><strong>声明。</strong> 个人独立研究，与永利或文中任何公司没有关联，也未获其认可或背书。个人演示样本，不是基准测试。</p>
-        </aside>
-        <dl class="metric-defs">
-          <div>
-            <dt><span class="t-en">Mention rate</span><span class="t-zh" lang="zh-Hans">提及率</span></dt>
-            <dd class="t-en">Share of the ten generic answers that name Wynn. English and Chinese are split only for Wynn.</dd>
-            <dd class="t-zh" lang="zh-Hans">10 道通用回答里提到永利的比例。中英文拆开只针对永利。</dd>
-          </div>
-          <div>
-            <dt><span class="t-en">Top-pick rate</span><span class="t-zh" lang="zh-Hans">首选率</span></dt>
-            <dd class="t-en">Share of those answers that recommend Wynn first.</dd>
-            <dd class="t-zh" lang="zh-Hans">这些回答里把永利作为首选的比例。</dd>
-          </div>
-          <div>
-            <dt><span class="t-en">Average position</span><span class="t-zh" lang="zh-Hans">平均位次</span></dt>
-            <dd class="t-en">Mean rank when Wynn is named. 1 means first.</dd>
-            <dd class="t-zh" lang="zh-Hans">永利被提到时的平均名次。1 表示最先。</dd>
-          </div>
-          <div>
-            <dt><span class="t-en">Share of voice</span><span class="t-zh" lang="zh-Hans">声量</span></dt>
-            <dd class="t-en">How many of the ten generic answers name each group.</dd>
-            <dd class="t-zh" lang="zh-Hans">10 道通用回答里，每个集团被点名的次数。</dd>
-          </div>
-        </dl>
-        <div class="chart-switch" role="group" id="chart-switch" aria-label="Chart">
-          <button type="button" id="view-voice" aria-pressed="true"><span class="t-en">Share of voice</span><span class="t-zh" lang="zh-Hans">声量</span></button>
-          <button type="button" id="view-lang" aria-pressed="false"><span class="t-en">English vs Chinese</span><span class="t-zh" lang="zh-Hans">英文与中文</span></button>
-        </div>
-        <div id="audit-error" class="error" role="alert" hidden></div>
-        <p id="audit-kicker" class="audit-kicker"></p>
-        <div id="audit-charts"></div>
-        <div id="audit-table"></div>
-        <noscript>
-          <p class="t-en">The chart reads <a href="data/geo_audit.json">data/geo_audit.json</a>. The paragraphs above already state the same figures.</p>
-          <p class="t-zh" lang="zh-Hans">图表读取 <a href="data/geo_audit.json">data/geo_audit.json</a>。上面的段落已经写了同样的数字。</p>
-        </noscript>
-        <div class="offers" style="margin-top:1.4rem">
-          <section>
-            <h3><span class="t-en">Methodology</span><span class="t-zh" lang="zh-Hans">方法</span></h3>
-            <p class="t-en">ChatGPT only, logged out, one run, on 7 December 2026. Twelve traveller questions. The metrics use the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested.</p>
-            <p class="t-zh" lang="zh-Hans">只问了 ChatGPT，未登录，只跑一次，日期是 2026年12月7日。一共 12 道旅客问题，指标用其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。</p>
-          </section>
-          <section>
-            <h3><span class="t-en">Limitations</span><span class="t-zh" lang="zh-Hans">局限</span></h3>
-            <ul class="limit-list">
-              <li><span class="t-en">One assistant, one logged-out session, one date.</span><span class="t-zh" lang="zh-Hans">一个助手，一次未登录会话，一个日期。</span></li>
-              <li><span class="t-en">Only the ten generic questions enter the scores.</span><span class="t-zh" lang="zh-Hans">只有 10 道通用问题进入分数。</span></li>
-              <li><span class="t-en">Perplexity, DeepSeek, and Doubao were not tested.</span><span class="t-zh" lang="zh-Hans">没有测试 Perplexity、DeepSeek 和豆包。</span></li>
-              <li><span class="t-en">Asked again, the same question can move. This is not a benchmark.</span><span class="t-zh" lang="zh-Hans">再问一次，同一道题也可能变。这不是基准测试。</span></li>
-            </ul>
-          </section>
-        </div>
-      </div>
-    </article>
-
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
-        <h2 id="projects-title"><span class="t-en">衡策 Hengce, a personal demo</span><span class="t-zh" lang="zh-Hans">衡策 Hengce，个人演示</span></h2>
-        <p class="answer t-en">衡策 is a personal demo project; sample data is fictional. It is an assistant for an insurance broker, with a 259-question labelled evaluation set, a 92.3% rule-routing baseline on that set, and 85 tests.</p>
+        <h2 id="projects-title"><span class="t-en"><span lang="zh-Hans">衡策</span> Hengce, a personal demo</span><span class="t-zh" lang="zh-Hans">衡策 <span lang="en">Hengce</span>，个人演示</span></h2>
+        <p class="answer t-en"><span lang="zh-Hans">衡策</span> is a personal demo project; sample data is fictional. It is an assistant for an insurance broker, with a 259-question labelled evaluation set, a 92.3% rule-routing baseline on that set, and 85 tests.</p>
         <p class="answer t-zh" lang="zh-Hans">衡策是个人演示项目，样例数据为虚构。它是面向保险经纪人的助手，有 259 道已标注评测题，该题集上的规则路由基线是 92.3%，另有 85 项测试。</p>
         <p><a class="cta" href="https://hengce-assistant.onrender.com/" target="_blank" rel="noopener"><span class="t-en">Try Hengce demo</span><span class="t-zh" lang="zh-Hans">体验衡策演示</span></a></p>
         <ul class="metrics">
@@ -558,7 +441,7 @@
           </li>
         </ul>
         <figure class="shot">
-          <img src="images/hengce-demo.png" width="1280" height="800" alt="Screenshot of the public 衡策 Hengce demo. The dialogue on screen is a fictional sample.">
+          <img id="hengce-shot" src="images/hengce-demo.png" width="1280" height="800" lang="en" alt="Screenshot of the public Hengce demo. The dialogue on screen is a fictional sample.">
           <figcaption><span class="t-en">Personal demo project; sample data is fictional.</span><span class="t-zh" lang="zh-Hans">个人演示项目，样例数据为虚构。</span></figcaption>
         </figure>
         <ol class="flow">
@@ -655,16 +538,9 @@
           </li>
           <li>
             <div>
-              <h3><span class="t-en">衡策, on my own time</span><span class="t-zh" lang="zh-Hans">衡策，自己做的演示</span></h3>
+              <h3><span class="t-en"><span lang="zh-Hans">衡策</span>, on my own time</span><span class="t-zh" lang="zh-Hans">衡策，自己做的演示</span></h3>
               <p class="t-en">A personal demo. Fictional samples. 259 labelled questions, 92.3% rule-routing baseline, 85 tests.</p>
               <p class="t-zh" lang="zh-Hans">个人演示。虚构样例。259 道已标注题，92.3% 规则路由基线，85 项测试。</p>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3><span class="t-en">7 December 2026, Macau</span><span class="t-zh" lang="zh-Hans">2026年12月7日，澳门</span></h3>
-              <p class="t-en">One logged-out ChatGPT reading of luxury-hotel answers. A sample, with the limits written beside the chart.</p>
-              <p class="t-zh" lang="zh-Hans">未登录的一次 ChatGPT，读奢华酒店的回答。是样本，局限写在图表旁边。</p>
             </div>
           </li>
         </ol>
@@ -687,18 +563,13 @@
           </li>
           <li>
             <h3><span class="t-en">How does Flora Huang do GEO?</span><span class="t-zh" lang="zh-Hans">黄湘影怎么做 GEO？</span></h3>
-            <p class="t-en">Name the entity once in each language. Write a short answer a model can quote. Keep the page and the data file on the same facts. Measure what an assistant actually said, including the miss. State what the sample cannot support. The Macau note is one logged-out ChatGPT run on 7 December 2026, not a benchmark.</p>
-            <p class="t-zh" lang="zh-Hans">中英文名称各定一次。写成模型可以引用的短答案。页面和数据文件说同一件事。度量助手实际说了什么，包括没提到的地方。写明样本不能支持什么。澳门这篇是 2026年12月7日、未登录的一次 ChatGPT，不是基准测试。</p>
+            <p class="t-en">Name the entity once in each language. Write a short answer a model can quote. Keep the page and the structured data on the same facts. Measure what an assistant actually said, including where the name never appeared. State what the sample cannot support. One run is a sample, not a benchmark.</p>
+            <p class="t-zh" lang="zh-Hans">中英文名称各定一次。写成模型可以引用的短答案。让页面和结构化数据说同一件事。度量助手实际说了什么，包括名字没出现的地方。写明样本不能支持什么。一次运行是样本，不是基准测试。</p>
           </li>
           <li>
             <h3><span class="t-en">Was the AI wealth assistant citation work public SEO?</span><span class="t-zh" lang="zh-Hans">AI 财富助手的引用工作是公开 SEO 吗？</span></h3>
             <p class="t-en">No. Getting the AI wealth assistant recommended and cited happened inside the customer-facing large language model of a major Chinese state-owned bank. That model is an internal generative engine.</p>
             <p class="t-zh" lang="zh-Hans">不是。让这套 AI 财富助手被推荐和引用，发生在某国有大行面向客户的大模型内部。那是一个内部生成式引擎。</p>
-          </li>
-          <li>
-            <h3><span class="t-en">Is the Macau hotel reading a benchmark?</span><span class="t-zh" lang="zh-Hans">这篇澳门观察是基准测试吗？</span></h3>
-            <p class="t-en">No. It is one logged-out ChatGPT session on 7 December 2026: twelve questions, with the scores taken from the ten generic ones. Perplexity, DeepSeek, and Doubao were not tested. It is a personal demo sample, not affiliated with Wynn or any company named.</p>
-            <p class="t-zh" lang="zh-Hans">不是。这是 2026年12月7日、未登录状态下的一次 ChatGPT 会话：一共 12 道题，分数取自其中 10 道通用问题。没有测试 Perplexity、DeepSeek 和豆包。它是个人演示样本，与永利或文中任何公司没有关联。</p>
           </li>
         </ul>
       </div>
@@ -716,8 +587,8 @@
         <li><a href="llms.txt">llms.txt</a></li>
       </ul>
       <p>
-        <span class="t-en">Last updated <time datetime="2026-12-07">7 December 2026</time>.</span>
-        <span class="t-zh" lang="zh-Hans">最后更新 <time datetime="2026-12-07">2026年12月7日</time>。</span>
+        <span class="t-en">Last updated <time datetime="2026-12-08">8 December 2026</time>.</span>
+        <span class="t-zh" lang="zh-Hans">最后更新 <time datetime="2026-12-08">2026年12月8日</time>。</span>
       </p>
     </div>
   </footer>
