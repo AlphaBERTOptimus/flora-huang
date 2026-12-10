@@ -1,0 +1,51 @@
+{
+  "is_example": false,
+  "study": {
+    "id": "macau-luxury-hotels-ai-visibility-2026-12-07",
+    "title": {
+      "en": "Macau luxury hotels — AI visibility baseline",
+      "zh": "澳门奢华酒店 — AI 可见度基线"
+    },
+    "date": "2026-12-07",
+    "period_label": {
+      "en": "7 December 2026",
+      "zh": "2026年12月7日"
+    },
+    "assistant": "ChatGPT",
+    "session": "logged_out",
+    "runs": 1
+  },
+  "methodology": {
+    "questions_asked": 12,
+    "questions_in_metrics": 10,
+    "metric_questions": "generic",
+    "engines_tested": ["ChatGPT"],
+    "engines_not_tested": ["Perplexity", "DeepSeek", "Doubao"],
+    "sample_kind": {
+      "en": "A personal demo sample, not a benchmark.",
+      "zh": "个人演示样本，不是基准测试。"
+    }
+  },
+  "headline": {
+    "subject_id": "wynn",
+    "mention_rate_pct": 50,
+    "mention_rate_en_pct": 40,
+    "mention_rate_zh_pct": 60,
+    "top_pick_rate_pct": 10,
+    "avg_position": 2.25,
+    "denominator": 10
+  },
+  "share_of_voice": [
+    { "id": "galaxy", "name": { "en": "Galaxy", "zh": "银河" }, "mentions": 10, "of": 10 },
+    { "id": "sands", "name": { "en": "Sands", "zh": "金沙" }, "mentions": 8, "of": 10 },
+    { "id": "melco", "name": { "en": "Melco", "zh": "新濠" }, "mentions": 8, "of": 10 },
+    { "id": "wynn", "name": { "en": "Wynn", "zh": "永利" }, "mentions": 5, "of": 10, "subject": true },
+    { "id": "sjm", "name": { "en": "SJM", "zh": "澳娱综合" }, "mentions": 4, "of": 10 },
+    { "id": "mgm", "name": { "en": "MGM", "zh": "美高梅" }, "mentions": 0, "of": 10 }
+  ],
+  "gap": {
+    "en": "The English family, spa, and shopping questions never mention Wynn.",
+    "zh": "英文里关于家庭、水疗和购物的问题，回答都没有提到永利。"
+  },
+  "fact_checks": []
+}
